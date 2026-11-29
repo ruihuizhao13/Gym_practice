@@ -6,7 +6,7 @@
 <title>Practice Gym</title>
 <meta name="description" content="Practice Gym: rehearse a hard feedback conversation with an AI employee and get coached on it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:opsz,wght@9..144,400..700&family=Source+Sans+3:wght@400;600;700;800&display=swap">
 <style>
 /* Practice Gym design system tokens */
 :root { --surface: #f6f2ea; --surface-raised: #fffdf8; --surface-sunk: #ece6da; --ink: #1d2b2a; --ink-muted: #56625f; --line: #d9d1c2; --line-strong: #78827b; --teal: #1f5c58; --teal-soft: #dcebe7; --on-teal: #ffffff; --amber: #e9a23b; --on-amber: #2b1b04; --amber-soft: #f8e7c9; --amber-ink: #8a4a05; --shadow-card: 0 1px 2px rgba(29,43,42,0.06), 0 4px 16px rgba(29,43,42,0.06); --focus-ring: 0 0 0 2px #f6f2ea, 0 0 0 4px #1f5c58; --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --radius-sm: 6px; --radius-md: 12px; --radius-lg: 20px; --radius-pill: 999px; --font-serif: Fraunces, Georgia, "Times New Roman", serif; --font-sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif; }
@@ -167,6 +167,8 @@ body { margin: 0; font-family: var(--font-sans); font-size: 16px; line-height: 2
 html, body { background: var(--surface); color: var(--ink); }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface-raised); }
 .lp-app { min-height: 100%; }
+.lp-app { position: relative; isolation: isolate; }
+
 .lp-top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface-raised); border-bottom: 1px solid var(--line); padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; }
 .lp-brand { display: flex; align-items: center; gap: 10px; }
 .lp-name { font-size: 22px; line-height: 28px; }
@@ -258,7 +260,154 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .pgc-btn { font: inherit; font-weight: 600; padding: 8px 12px; border-radius: 8px; border: 0; background: var(--teal, #1f5c58); color: #fffdf8; cursor: pointer; }
 .pgc-btn.ghost { background: transparent; color: var(--teal, #1f5c58); border: 1px solid var(--line, #d9d1c2); }
 @media print { .pgc { display: none; } }
+/* ---- Revisions from user testing ---- */
+.pg-why { margin-top: var(--space-2) !important; }
+.pg-why b { font-weight: 700; }
+.lp-rubric-peek { font-size: 14px; line-height: 20px; }
+.lp-rubric-peek summary { cursor: pointer; color: var(--teal); font-weight: 600; }
+.lp-rubric-peek ol { margin: 6px 0 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.lp-rubric-peek li { padding: 2px 8px; border-radius: var(--radius-sm); }
+.lp-rubric-peek li.is-weak { background: var(--amber-soft); color: var(--amber-ink); font-weight: 600; }
+.lp-rubric-peek li.is-top { background: var(--teal-soft); color: var(--teal); font-weight: 600; }
+.lp-note { font-size: 14px; line-height: 20px; padding: 10px 12px; border-radius: var(--radius-md); border: 1px dashed var(--line-strong); color: var(--ink-muted); margin: 0; }
+.lp-goals-label { font-size: 14px; color: var(--ink-muted); font-weight: 600; margin-right: 4px; align-self: center; }
+.lp-hintbtn { font: inherit; font-size: 15px; font-weight: 700; min-height: 40px; padding: 0 14px; border-radius: var(--radius-pill); border: 1.5px solid var(--amber); background: var(--amber-soft); color: var(--amber-ink); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.lp-hintbtn svg { width: 18px; height: 18px; flex: none; }
+.lp-hintbtn:disabled { opacity: .5; cursor: default; }
+.lp-hintbtn:focus-visible, .lp-coachfab:focus-visible, .lp-reveal:focus-visible { outline: 2px solid transparent; box-shadow: var(--focus-ring); }
+.lp-reveal { font: inherit; font-size: 15px; font-weight: 700; text-align: left; width: 100%; min-height: 44px; padding: 10px 16px; border-radius: var(--radius-md); border: 1px solid var(--amber); background: var(--amber-soft); color: var(--amber-ink); cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.lp-reveal.is-quiet { border-color: var(--line-strong); background: var(--surface-raised); color: var(--teal); }
+.lp-coachsolo { max-width: 720px; margin: 0 auto; width: 100%; }
+.lp-coachfab { position: fixed; right: 16px; bottom: 64px; z-index: 55; font: inherit; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px 0 14px; border-radius: var(--radius-pill); border: 0; background: var(--teal); color: var(--on-teal); box-shadow: 0 6px 20px rgba(0,0,0,.18); cursor: pointer; }
+.lp-coachfab svg { width: 22px; height: 22px; flex: none; }
+.lp-drawer { position: fixed; top: 72px; right: 16px; bottom: 124px; width: min(440px, calc(100vw - 32px)); z-index: 54; overflow: auto; box-shadow: 0 12px 36px rgba(0,0,0,.18); }
+.lp-drawer.lp-askcoach { position: fixed; }
+.lp-scn-art { display: block; width: 100%; aspect-ratio: 2 / 1; border-radius: var(--radius-md); background: var(--surface-sunk); overflow: hidden; }
+.lp-scn-art svg { display: block; width: 100%; height: 100%; }
+.lp-scn[aria-pressed="true"] .lp-scn-art { background: var(--surface-raised); }
+.ill-line { fill: none; stroke: var(--teal); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ill-soft { fill: var(--teal-soft); stroke: var(--teal); stroke-width: 3; stroke-linejoin: round; }
+.ill-ink { fill: var(--teal); }
+.ill-amber { fill: var(--amber); }
+.ill-amber-soft { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 3; stroke-linejoin: round; }
+.ill-paper { fill: var(--surface-raised); stroke: var(--teal); stroke-width: 3; stroke-linejoin: round; }
+.lp-sitfacts { margin: 0; font-size: 15px; line-height: 22px; }
+.lp-meet { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 14px; border-radius: var(--radius-md); background: var(--teal-soft); }
+.lp-meet svg { width: 22px; height: 22px; flex: none; color: var(--teal); }
+.lp-meet-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 220px; }
+.lp-meet-title { font-weight: 700; }
+.lp-meet .lp-input { padding: 6px 10px; font-size: 15px; }
+.lp-meet-when { font-size: 14px; color: var(--teal); font-weight: 700; }
+.lp-cal { width: 64px; flex: none; border-radius: 10px; overflow: hidden; background: var(--surface-raised); border: 1px solid var(--line-strong); text-align: center; line-height: 1; box-shadow: var(--shadow-card); }
+.lp-cal-m { display: block; background: var(--amber); color: var(--on-amber); font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 4px 0; }
+.lp-cal-d { display: block; font-family: var(--font-serif); font-size: 28px; font-weight: 600; padding: 6px 0 2px; color: var(--ink); }
+.lp-cal-w { display: block; font-size: 12px; font-weight: 700; color: var(--ink-muted); padding-bottom: 6px; }
+.lp-clock { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: none; }
+.lp-clock svg { width: 56px; height: 56px; }
+.lp-clock-face { fill: var(--surface-raised); stroke: var(--teal); stroke-width: 3; }
+.lp-clock-tick { stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; }
+.lp-clock-hand { stroke: var(--teal); stroke-linecap: round; }
+.lp-clock-t { font-size: 13px; font-weight: 700; color: var(--teal); }
+.lp-pickwrap { position: relative; display: inline-flex; }
+.lp-pickbtn { font: inherit; background: none; border: 0; padding: 4px; margin: 0; border-radius: 12px; cursor: pointer; color: inherit; display: inline-flex; flex-direction: column; align-items: center; transition: transform .12s ease; }
+.lp-pickbtn:hover { transform: translateY(-2px); }
+.lp-pickbtn:focus-visible { outline: 2px solid transparent; box-shadow: var(--focus-ring); }
+.lp-pickin { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; margin: 0; font-size: 16px; z-index: 1; }
+.lp-pickin::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; cursor: pointer; }
+.lp-pickwrap:focus-within .lp-pickbtn { box-shadow: var(--focus-ring); }
+.lp-pickwrap:hover .lp-pickbtn { transform: translateY(-2px); }
+.lp-meet-side { flex: 1 1 200px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.lp-meet-side .lp-meet-pill { align-self: center; }
+.lp-meet-title { font-size: 18px; }
+.lp-meet-hint { font-size: 12.5px; color: var(--ink-muted); }
+.lp-meet-pill { align-self: flex-start; font-size: 13px; font-weight: 800; padding: 3px 10px; border-radius: var(--radius-pill); background: var(--amber-soft); color: var(--amber-ink); }
+.lp-meet-banner { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: var(--radius-md); background: var(--teal-soft); color: var(--ink); font-size: 15px; }
+.lp-meet-banner svg { width: 20px; height: 20px; flex: none; color: var(--teal); }
 
+
+
+/* ---- Poster theme: bold black and white gym style ---- */
+:root, :root[data-theme="light"] { --surface: #ededea; --surface-raised: #ffffff; --surface-sunk: #e3e3df; --ink: #111111; --ink-muted: #4a4a4a; --line: #cfcfcb; --line-strong: #111111; --teal: #111111; --teal-soft: #ececea; --on-teal: #ffffff; --amber: #f5c400; --on-amber: #111111; --amber-soft: #fff3c2; --amber-ink: #5c4300; --shadow-card: 4px 4px 0 #111111; --focus-ring: 0 0 0 2px #ffffff, 0 0 0 5px #111111; --font-display: Anton, Impact, "Arial Narrow Bold", sans-serif; --font-serif: "Source Sans 3", "Segoe UI", system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --surface: #121212; --surface-raised: #1c1c1c; --surface-sunk: #0a0a0a; --ink: #f2f2f2; --ink-muted: #b4b4b4; --line: #333333; --line-strong: #f2f2f2; --teal: #f2f2f2; --teal-soft: #2a2a2a; --on-teal: #111111; --amber: #f5c400; --on-amber: #111111; --amber-soft: #3a3110; --amber-ink: #f5c400; --shadow-card: 4px 4px 0 #000000; --focus-ring: 0 0 0 2px #121212, 0 0 0 5px #f2f2f2; } }
+:root[data-theme="dark"] { --surface: #121212; --surface-raised: #1c1c1c; --surface-sunk: #0a0a0a; --ink: #f2f2f2; --ink-muted: #b4b4b4; --line: #333333; --line-strong: #f2f2f2; --teal: #f2f2f2; --teal-soft: #2a2a2a; --on-teal: #111111; --amber-soft: #3a3110; --amber-ink: #f5c400; --shadow-card: 4px 4px 0 #000000; }
+.lp-app { position: relative; isolation: isolate; }
+.lp-app::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .16; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201600%201000%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20x%3D%221320%22%20y%3D%22300%22%20width%3D%22330%22%20height%3D%22520%22%20rx%3D%2270%22%20fill%3D%22%23cfcfcf%22/%3E%3Crect%20x%3D%22-60%22%20y%3D%22560%22%20width%3D%22360%22%20height%3D%22480%22%20rx%3D%2270%22%20fill%3D%22%23cfcfcf%22/%3E%3Cg%20transform%3D%22translate%28150%20150%29%20rotate%28-25%29%20scale%281%29%22%3E%3Crect%20x%3D%22-95%22%20y%3D%22-9%22%20width%3D%22190%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%23fff%22%20stroke%3D%22%23111%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M-30%20-9v18M-15%20-9v18M0%20-9v18M15%20-9v18M30%20-9v18%22%20stroke%3D%22%23111%22%20stroke-width%3D%224%22/%3E%3Crect%20x%3D%22-92%22%20y%3D%22-52%22%20width%3D%2230%22%20height%3D%22104%22%20rx%3D%228%22%20fill%3D%22%23222%22%20stroke%3D%22%23111%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Crect%20x%3D%22-62%22%20y%3D%22-40%22%20width%3D%2222%22%20height%3D%2280%22%20rx%3D%226%22%20fill%3D%22%239a9a9a%22%20stroke%3D%22%23111%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Crect%20x%3D%2262%22%20y%3D%22-52%22%20width%3D%2230%22%20height%3D%22104%22%20rx%3D%228%22%20fill%3D%22%23222%22%20stroke%3D%22%23111%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Crect%20x%3D%2240%22%20y%3D%22-40%22%20width%3D%2222%22%20height%3D%2280%22%20rx%3D%226%22%20fill%3D%22%239a9a9a%22%20stroke%3D%22%23111%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M-84%20-38v40M70%20-38v40%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.6%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28120%20430%29%20rotate%28-12%29%22%3E%3Cpath%20d%3D%22M-90%2030c-6%20-40%204%20-78%2024%20-90c12%2026%2040%2034%2064%2028l60%2026c40%2014%2066%2024%2070%2046l2%2010h-220z%22%20fill%3D%22%23fff%22%20stroke%3D%22%23111%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M-96%2030h226c6%200%208%2022%200%2026h-222c-8%200%20-10%20-22%20-4%20-26z%22%20fill%3D%22%239a9a9a%22%20stroke%3D%22%23111%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M-2%20-26l14%2018M14%20-18l14%2018M30%20-10l14%2018%22%20stroke%3D%22%23111%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28190%20800%29%22%3E%3Crect%20x%3D%22-16%22%20y%3D%22-122%22%20width%3D%2232%22%20height%3D%2226%22%20rx%3D%225%22%20fill%3D%22%239a9a9a%22%20stroke%3D%22%23111%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Crect%20x%3D%22-26%22%20y%3D%22-136%22%20width%3D%2252%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%23222%22%20stroke%3D%22%23111%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M62%20-70l18%20-18%22%20stroke%3D%22%23111%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Crect%20x%3D%2270%22%20y%3D%22-108%22%20width%3D%2226%22%20height%3D%2218%22%20rx%3D%224%22%20transform%3D%22rotate%2845%2083%20-99%29%22%20fill%3D%22%23222%22%20stroke%3D%22%23111%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20r%3D%2296%22%20fill%3D%22%23fff%22%20stroke%3D%22%23111%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20r%3D%2278%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M0%20-74v14%22%20transform%3D%22rotate%280%29%22%20stroke%3D%22%23111%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M0%20-74v8%22%20transform%3D%22rotate%2830%29%22%20stroke%3D%22%23111%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M0%20-74v8%22%20transform%3D%22rotate%2860%29%22%20stroke%3D%22%23111%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M0%20-74v14%22%20transform%3D%22rotate%2890%29%22%20stroke%3D%22%23111%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M0%20-74v8%22%20transform%3D%22rotate%28120%29%22%20stroke%3D%22%23111%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M0%20-74v8%22%20transform%3D%22rotate%28150%29%22%20stroke%3D%22%23111%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M0%20-74v14%22%20transform%3D%22rotate%28180%29%22%20stroke%3D%22%23111%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M0%20-74v8%22%20transform%3D%22rotate%28210%29%22%20stroke%3D%22%23111%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M0%20-74v8%22%20transform%3D%22rotate%28240%29%22%20stroke%3D%22%23111%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M0%20-74v14%22%20transform%3D%22rotate%28270%29%22%20stroke%3D%22%23111%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M0%20-74v8%22%20transform%3D%22rotate%28300%29%22%20stroke%3D%22%23111%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M0%20-74v8%22%20transform%3D%22rotate%28330%29%22%20stroke%3D%22%23111%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M0%200v-52%22%20stroke%3D%22%23111%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M0%200l34%2022%22%20stroke%3D%22%23111%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20r%3D%229%22%20fill%3D%22%23111%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%281480%20560%29%22%3E%3Ccircle%20r%3D%22118%22%20fill%3D%22%23222%22%20stroke%3D%22%23111%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20r%3D%2288%22%20fill%3D%22none%22%20stroke%3D%22%239a9a9a%22%20stroke-width%3D%228%22/%3E%3Ccircle%20r%3D%2234%22%20fill%3D%22%23fff%22%20stroke%3D%22%23111%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20r%3D%2214%22%20fill%3D%22%23111%22/%3E%3Cpath%20d%3D%22M-70%20-70a100%20100%200%200%201%2060%20-26%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22%20fill%3D%22none%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%281440%20160%29%22%3E%3Cpath%20d%3D%22M-52%20-20c-6%20-70%20110%20-70%20104%200%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%2226%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M-52%20-20c-6%20-70%20110%20-70%20104%200%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M-80%2040a80%2080%200%201%200%20160%200a80%2080%200%200%200%20-30%20-62h-100a80%2080%200%200%200%20-30%2062z%22%20fill%3D%22%23222%22%20stroke%3D%22%23111%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M-48%2010a50%2050%200%200%201%2022%20-30%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22%20fill%3D%22none%22/%3E%3Crect%20x%3D%22-34%22%20y%3D%2240%22%20width%3D%2268%22%20height%3D%2234%22%20rx%3D%226%22%20fill%3D%22%23fff%22%20stroke%3D%22%23111%22%20stroke-width%3D%225%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%281370%20900%29%20rotate%2820%29%20scale%280.9%29%22%3E%3Crect%20x%3D%22-95%22%20y%3D%22-9%22%20width%3D%22190%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%23fff%22%20stroke%3D%22%23111%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M-30%20-9v18M-15%20-9v18M0%20-9v18M15%20-9v18M30%20-9v18%22%20stroke%3D%22%23111%22%20stroke-width%3D%224%22/%3E%3Crect%20x%3D%22-92%22%20y%3D%22-52%22%20width%3D%2230%22%20height%3D%22104%22%20rx%3D%228%22%20fill%3D%22%23222%22%20stroke%3D%22%23111%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Crect%20x%3D%22-62%22%20y%3D%22-40%22%20width%3D%2222%22%20height%3D%2280%22%20rx%3D%226%22%20fill%3D%22%239a9a9a%22%20stroke%3D%22%23111%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Crect%20x%3D%2262%22%20y%3D%22-52%22%20width%3D%2230%22%20height%3D%22104%22%20rx%3D%228%22%20fill%3D%22%23222%22%20stroke%3D%22%23111%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Crect%20x%3D%2240%22%20y%3D%22-40%22%20width%3D%2222%22%20height%3D%2280%22%20rx%3D%226%22%20fill%3D%22%239a9a9a%22%20stroke%3D%22%23111%22%20stroke-width%3D%228%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M-84%20-38v40M70%20-38v40%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.6%22/%3E%3C/g%3E%3C/svg%3E") center / cover no-repeat; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lp-app::before { filter: invert(1); opacity: .10; } }
+@media print { .lp-app::before { display: none; } }
+.pg-card, .lp-scn, .lp-chatbox, .pgc-toggle { border: 2px solid var(--line-strong) !important; box-shadow: var(--shadow-card); }
+.pg-card { border-radius: 16px; }
+.lp-top { border-bottom: 3px solid var(--line-strong); }
+.lp-name, .pg-serif.lp-name { font-family: var(--font-display); font-weight: 400; font-size: 26px; letter-spacing: .03em; text-transform: uppercase; }
+.pg-h1 { font-family: var(--font-display); font-weight: 400; font-size: 34px; line-height: 38px; letter-spacing: .02em; }
+.pg-h2, .pg-scn h3, .pg-lesson h3, .lp-scn-title { font-family: var(--font-display); font-weight: 400; letter-spacing: .03em; text-transform: uppercase; }
+.pg-h2 { font-size: 22px; line-height: 28px; }
+.pg-scn h3 { font-size: 26px; line-height: 32px; }
+.lp-scn-title { font-size: 21px; line-height: 26px; }
+.lp-cal-d, .pg-sbi-key { font-family: var(--font-display); font-weight: 400; }
+.pg-label { letter-spacing: .08em; font-weight: 800; }
+.pg-btn { border-width: 2px; font-weight: 700; }
+.pg-btn-primary, .pg-btn-accent { box-shadow: 3px 3px 0 var(--line-strong); }
+.pg-btn-accent { border-color: var(--line-strong); }
+.pg-btn-primary:active, .pg-btn-accent:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--line-strong); }
+.lp-step { border-width: 2px; }
+.lp-step[aria-current="step"] { background: var(--ink) !important; color: var(--surface-raised) !important; border-color: var(--ink) !important; }
+.lp-step[aria-current="step"] .lp-step-n { border-color: var(--surface-raised) !important; color: var(--surface-raised) !important; }
+.lp-scn { border-radius: 16px; }
+.lp-scn[aria-pressed="true"] { background: var(--amber-soft); box-shadow: 4px 4px 0 var(--amber), 4px 4px 0 2px var(--line-strong); }
+.lp-meet { border: 2px solid var(--line-strong); background: var(--surface-sunk); }
+.lp-cal { border: 2px solid var(--line-strong); box-shadow: 3px 3px 0 var(--line-strong); }
+.lp-hintbtn { border: 2px solid var(--line-strong); background: var(--amber); color: var(--on-amber); box-shadow: 3px 3px 0 var(--line-strong); }
+.lp-reveal { border: 2px solid var(--line-strong); background: var(--amber); color: var(--on-amber); }
+.lp-reveal.is-quiet { background: var(--surface-raised); color: var(--ink); }
+.lp-coachfab { box-shadow: 4px 4px 0 var(--amber); }
+.pg-ex { border: 2px solid var(--line-strong); }
+.pg-coach-box, .lp-meet-banner { border: 2px solid var(--line-strong); }
+.pg-msg-manager { background: var(--ink) !important; color: var(--surface-raised) !important; }
+.lp-goal.is-focus, .lp-meet-pill { border: 1.5px solid var(--line-strong); }
+.pg-msg-coach, .lp-coachmsg { border: 2px solid var(--line-strong); background: var(--amber-soft) !important; }
+.pg-hint { border: 2px solid var(--line-strong); }
+
+/* ---- Cover screen ---- */
+.cv { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; }
+.cv-card { position: relative; width: min(1040px, 100%); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: center; background: var(--surface-raised); border: 3px solid var(--line-strong); border-radius: 24px; box-shadow: 8px 8px 0 var(--line-strong); padding: 40px; overflow: hidden; }
+@media (max-width: 760px) { .cv-card { grid-template-columns: 1fr; padding: 24px; } .cv-art { order: -1; max-width: 340px; margin: 0 auto; } }
+.cv-kicker { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; background: var(--amber); color: var(--on-amber); padding: 4px 10px; border: 2px solid var(--line-strong); border-radius: 999px; }
+.cv-title { margin: 14px 0 10px; font-family: var(--font-display); font-weight: 400; font-size: clamp(56px, 9vw, 104px); line-height: .92; letter-spacing: .01em; text-transform: uppercase; color: var(--ink); }
+.cv-title span { display: block; }
+.cv-tag { margin: 0 0 22px; font-size: 20px; line-height: 28px; color: var(--ink); max-width: 30ch; }
+.cv-steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; padding: 0; list-style: none; }
+.cv-steps li { font-size: 14px; font-weight: 700; padding: 4px 12px; border: 2px solid var(--line-strong); border-radius: 999px; background: var(--surface-sunk); }
+.cv-go { font: inherit; font-size: 20px; font-weight: 800; letter-spacing: .02em; min-height: 56px; padding: 0 28px; border-radius: 14px; border: 2px solid var(--line-strong); background: var(--ink); color: var(--surface-raised); box-shadow: 5px 5px 0 var(--amber); cursor: pointer; display: inline-flex; align-items: center; gap: 12px; }
+.cv-go:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 var(--amber); }
+.cv-go:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--amber); }
+.cv-go:focus-visible { outline: 2px solid transparent; box-shadow: var(--focus-ring); }
+.cv-go svg { width: 26px; height: 26px; }
+.cv-art svg { display: block; width: 100%; height: auto; }
+.cv-skin { fill: #e6e6e3; }
+.cv-dark { fill: #1b1b1b; }
+.cv-ol { stroke: #111; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+.cv-zig { fill: none; stroke: var(--amber); stroke-width: 7; stroke-linejoin: miter; stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: cv-draw 1.4s .2s ease-out forwards; }
+.cv-zig.b { animation-delay: .5s; }
+.cv-dot { fill: var(--ink); opacity: .35; }
+.cv-db { animation: cv-lift 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.cv-db.r { animation-delay: .8s; }
+.cv-fig { animation: cv-flex 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes cv-draw { to { stroke-dashoffset: 0; } }
+@keyframes cv-lift { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-14px) rotate(-6deg); } }
+@keyframes cv-flex { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
+@media (prefers-reduced-motion: reduce) { .cv-db, .cv-fig { animation: none; } .cv-zig { animation: none; stroke-dashoffset: 0; } }
+
+/* ---- Icons ---- */
+.pg-h2i { display: flex; align-items: center; gap: 10px; }
+.pg-ico { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 34px; height: 34px; border-radius: 9px; border: 2px solid var(--line-strong); background: var(--amber); color: var(--on-amber); box-shadow: 2px 2px 0 var(--line-strong); }
+.pg-ico svg { width: 20px; height: 20px; }
+.pg-ico.sm { width: 26px; height: 26px; border-radius: 7px; box-shadow: none; }
+.pg-ico.sm svg { width: 16px; height: 16px; }
+.pg-ico.dark { background: var(--ink); color: var(--surface-raised); }
+.lp-step-n { width: 24px; height: 24px; }
+.lp-step-n svg { width: 14px; height: 14px; }
+.pg-scn h3 { display: flex; align-items: center; gap: 10px; }
+.lp-scoreline { display: flex; align-items: center; gap: 10px; }
 </style>
 </head>
 <body>
@@ -437,7 +586,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         h(Badge, { tone: 'teal' }, p.minutes + ' min'),
         p.skill ? h(Badge, null, p.skill) : null,
         p.personalized ? h(Badge, { tone: 'amber' }, 'From your ' + p.personalized) : null),
-      h('h3', null, p.title),
+      h('h3', { style: { display: 'flex', alignItems: 'center', gap: 10 } }, p.icon || null, p.title),
       p.summary ? h('p', { className: 'pg-p pg-muted', style: { fontSize: 14, lineHeight: '20px' } }, p.summary) : null,
       pct > 0 ? h('div', { className: 'pg-progress', role: 'progressbar', 'aria-valuenow': pct, 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-label': 'Lesson progress' }, h('span', { style: { width: pct + '%' } })) : null,
       p.action || null);
@@ -455,9 +604,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   }
 
   function ExampleCompare(p) {
+    var o = R.useState(false), open = o[0], setOpen = o[1];
+    var hasWhy = !!(p.weakNote || p.strongNote || p.extra);
     return h('div', { className: 'pg-compare' },
-      h('div', { className: 'pg-ex pg-ex-weak' }, h('span', { className: 'pg-label' }, p.weakLabel || 'Weaker'), h('q', null, p.weak), p.weakNote ? h('p', null, p.weakNote) : null),
-      h('div', { className: 'pg-ex pg-ex-strong' }, h('span', { className: 'pg-label' }, p.strongLabel || 'Stronger'), h('q', null, p.strong), p.strongNote ? h('p', null, p.strongNote) : null));
+      h('div', { className: 'pg-ex pg-ex-weak' }, h('span', { className: 'pg-label' }, p.weakLabel || 'Weaker'), h('q', null, p.weak), open && p.weakNote ? h('p', null, p.weakNote) : null),
+      h('div', { className: 'pg-ex pg-ex-strong' }, h('span', { className: 'pg-label' }, p.strongLabel || 'Stronger'), h('q', null, p.strong), open && p.strongNote ? h('p', { className: 'pg-why' }, h('b', null, 'Why it is stronger: '), p.strongNote) : null),
+      open ? (p.extra || null) : null,
+      hasWhy ? h('button', { type: 'button', className: 'lp-reveal is-quiet', 'aria-expanded': open, onClick: function () { setOpen(!open); } },
+        h('span', null, open ? 'Hide the explanation' : 'Why is one weaker and one stronger?'), h('span', { 'aria-hidden': true }, open ? '−' : '+')) : null);
   }
 
   function KnowledgeCheck(p) {
@@ -484,7 +638,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         h(Badge, { tone: 'teal' }, p.skill || 'Giving feedback'),
         h('span', { className: 'pg-row', style: { gap: 6, fontSize: 14 } }, Difficulty(p.difficulty || 1), h('span', { className: 'pg-muted' }, ['', 'Warm-up', 'Realistic', 'Tough'][p.difficulty || 1])),
         p.minutes ? h('span', { className: 'pg-muted', style: { fontSize: 14 } }, '· ' + p.minutes + ' min') : null),
-      h('h3', null, p.title),
+      h('h3', null, p.icon || null, p.title),
       h('div', { className: 'pg-muted', style: { fontSize: 14, lineHeight: '20px' } }, p.persona + (p.role ? ', ' + p.role : '') + (p.reaction ? ' · likely reaction: ' + p.reaction : '')),
       p.situation ? h('p', { className: 'pg-p' }, p.situation) : null,
       p.action || null);
@@ -535,10 +689,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   }
 
   function CoachFeedback(p) {
+    var o = R.useState(false), open = o[0], setOpen = o[1];
     return h('div', { className: 'pg-coach' },
       h('div', { className: 'pg-coach-box pg-coach-strength' }, h('span', { className: 'pg-label' }, 'Strength'), h('p', null, p.strength)),
-      h('div', { className: 'pg-coach-box pg-coach-next' }, h('span', { className: 'pg-label' }, 'Try next'), h('p', null, p.improve),
-        p.rewrite ? h('div', { className: 'pg-coach-rewrite' }, '“' + p.rewrite + '”') : null),
+      open ? h('div', { className: 'pg-coach-box pg-coach-next' }, h('div', { className: 'lp-row-between' }, h('span', { className: 'pg-label' }, 'Try next'), h(Button, { variant: 'ghost', onClick: function () { setOpen(false); }, 'aria-expanded': true }, 'Hide')), h('p', null, p.improve),
+        p.rewrite ? h('div', { className: 'pg-coach-rewrite' }, '“' + p.rewrite + '”') : null)
+        : h('button', { type: 'button', className: 'lp-reveal', 'aria-expanded': false, onClick: function () { setOpen(true); } }, h('span', null, 'Try next: see one thing to work on'), h('span', { 'aria-hidden': true }, '+')),
       p.onRetry || p.onContinue ? h('div', { className: 'pg-row' },
         p.onRetry ? h(Button, { variant: 'primary', onClick: p.onRetry }, p.retryLabel || 'Retry this moment') : null,
         p.onContinue ? h(Button, { onClick: p.onContinue }, p.continueLabel || 'Continue') : null) : null);
@@ -589,6 +745,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
                 3: ['Pull up data to prove your point.', 'The manager acknowledges the data and restates the specific impact calmly.', 'The manager escalates or threatens.'] },
       situation: "Sam only logged 4 of 15 customer calls in the CRM this month and his renewal forecasts were wrong twice, so finance had to redo the forecast. He'll probably say his numbers are fine and nobody else logs everything." }
   ];
+  var SCENE_ART = {
+    P1: '<svg viewBox="0 0 200 100" aria-hidden="true"><rect class="ill-paper" x="52" y="16" width="52" height="68" rx="6"/><path class="ill-line" d="M62 32h32M62 44h32M62 56h22"/><rect class="ill-ink" x="62" y="66" width="8" height="8" rx="1"/><rect class="ill-ink" x="74" y="62" width="8" height="12" rx="1"/><rect class="ill-ink" x="86" y="58" width="8" height="16" rx="1"/><circle class="ill-amber-soft" cx="130" cy="52" r="24"/><path class="ill-line" d="M130 38v14l9 7"/><circle class="ill-amber" cx="156" cy="28" r="9"/><path d="M156 23v6M156 32v1" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+    P2: '<svg viewBox="0 0 200 100" aria-hidden="true"><circle class="ill-soft" cx="62" cy="38" r="11"/><path class="ill-soft" d="M44 78 v-8 a18 16 0 0 1 36 0 v8 z"/><rect class="ill-soft" x="112" y="78" width="44" height="10" rx="3"/><circle class="ill-soft" cx="134" cy="34" r="11"/><path class="ill-soft" d="M116 74 v-8 a18 16 0 0 1 36 0 v8 z"/><path class="ill-amber" d="M134 8l5 8h-10z"/><rect class="ill-paper" x="76" y="10" width="40" height="18" rx="8"/><path class="ill-line" d="M84 19h10"/><path d="M100 12l6 7-6 7" fill="none" stroke="var(--amber)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    P3: '<svg viewBox="0 0 200 100" aria-hidden="true"><circle class="ill-soft" cx="64" cy="44" r="11"/><path class="ill-soft" d="M46 84 v-8 a18 16 0 0 1 36 0 v8 z"/><rect class="ill-paper" x="80" y="12" width="40" height="22" rx="10"/><circle class="ill-ink" cx="91" cy="23" r="2.5"/><circle class="ill-ink" cx="100" cy="23" r="2.5"/><circle class="ill-ink" cx="109" cy="23" r="2.5"/><rect class="ill-paper" x="122" y="40" width="46" height="48" rx="6"/><rect class="ill-soft" x="130" y="50" width="8" height="8" rx="2"/><path class="ill-line" d="M132 54l2 2 3-4M144 54h16"/><rect class="ill-amber-soft" x="130" y="68" width="8" height="8" rx="2"/><path class="ill-line" d="M144 72h16"/></svg>',
+    P5: '<svg viewBox="0 0 200 100" aria-hidden="true"><circle class="ill-soft" cx="62" cy="42" r="11"/><path class="ill-soft" d="M44 82 v-8 a18 16 0 0 1 36 0 v8 z"/><path class="ill-line" d="M48 70h28"/><rect class="ill-paper" x="100" y="16" width="70" height="72" rx="6"/><rect class="ill-ink" x="110" y="62" width="10" height="16" rx="2"/><rect class="ill-ink" x="126" y="50" width="10" height="28" rx="2"/><rect class="ill-ink" x="142" y="36" width="10" height="42" rx="2"/><path class="ill-line" d="M110 28h18"/><circle class="ill-amber" cx="158" cy="28" r="7"/><path d="M155 25l6 6M161 25l-6 6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>'
+  };
   var GOALS = ['Name the behavior and its impact', 'Ask for their perspective', 'Agree one next step together'];
   var DIMS = ['Specificity', 'Behavior focus', 'Impact', 'Two-way dialogue', 'Handling reactions', 'Clarity', 'Forward focus', 'Respect'];
   var RUBRIC = 'Specificity: 1 vague label ("you\'ve been unreliable") / 2 general topic, no instance / 3 names the instance but not when or what exactly / 4 exact instance and detail ("the client report due Tuesday came in Thursday")\n' +
@@ -600,22 +762,85 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     'Forward focus: 1 no next step / 2 vague hope ("do better") / 3 a specific next step set by the manager / 4 a specific next step agreed together\n' +
     'Respect: 1 threatening, sarcastic or demeaning / 2 one stinging remark / 3 courteous / 4 warm and respectful throughout';
   var START_OPEN = { 1: 3, 2: 3, 3: 2 };
+  // Rubric anchors by dimension, e.g. ANCHORS['Two-way dialogue'][1] = 'no question; monologue'
+  var ANCHORS = {};
+  RUBRIC.split('\n').forEach(function (line) {
+    var i = line.indexOf(': '); if (i < 0) return;
+    var dim = line.slice(0, i), a = {};
+    line.slice(i + 2).split(/\s*\/\s*(?=\d )/).forEach(function (part) { var m = part.match(/^(\d) (.*)$/); if (m) a[m[1]] = m[2].trim(); });
+    ANCHORS[dim] = a;
+  });
 
   function first(s) { return s.split(' ')[0]; }
+  var ICON_PATHS = {
+    setup: 'M9 3h6v3H9zM7 4.5H5V21h14V4.5h-2M12 9.5a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zM8 18.5c.8-2 2.2-3 4-3s3.2 1 4 3',
+    learn: 'M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z',
+    practice: 'M3 10v4M6 7.5v9M18 7.5v9M21 10v4M6 12h12',
+    coach: 'M3 10v4h3l7 4V6l-7 4zM16 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11',
+    manager: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6',
+    target: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z',
+    gauge: 'M3.5 17a8.5 8.5 0 1 1 17 0M12 17l4.5-5.5M6.5 13.5l1 .6M12 8.5v1.2M17.5 13.5l-1 .6',
+    layers: 'M4 4h16v4.5H4zM4 10.5h16V15H4zM4 17h10v3H4z',
+    scale: 'M12 4v16M7.5 20h9M5 7h14M5 7l-3 6.5a3 3 0 0 0 6 0zM19 7l-3 6.5a3 3 0 0 0 6 0z',
+    flag: 'M5 21V3.5M5 4h12l-2.5 4 2.5 4H5',
+    chat: 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM9 10.5h6M9 14h4',
+    rubric: 'M10 6h10M10 12h10M10 18h10M3.5 6l1.3 1.3L7.5 4.6M3.5 12l1.3 1.3 2.7-2.7M3.5 18l1.3 1.3 2.7-2.7',
+    trophy: 'M8 3.5h8v5.5a4 4 0 0 1-8 0zM8 5.5H4.5a3.5 3.5 0 0 0 3.5 4.5M16 5.5h3.5a3.5 3.5 0 0 1-3.5 4.5M12 13v4M8 21h8M9.5 17h5z'
+  };
+  function IconSvg(name) { return h('svg', { viewBox: '0 0 24 24', 'aria-hidden': true, fill: 'none', stroke: 'currentColor', strokeWidth: 2.2, strokeLinecap: 'round', strokeLinejoin: 'round' }, h('path', { d: ICON_PATHS[name] })); }
+  function Ico(name, cls) { return h('span', { className: 'pg-ico' + (cls ? ' ' + cls : ''), 'aria-hidden': true }, IconSvg(name)); }
+  // ---------- The real conversation (sample event from the manager's linked calendar) ----------
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function defaultMeet() { var d = new Date(); d.setDate(d.getDate() + 2); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + 'T10:00'; }
+  function meetDate(v) { var d = v ? new Date(v) : null; return d && !isNaN(d.getTime()) ? d : null; }
+  function meetLabel(v) { var d = meetDate(v); return d ? d.toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : 'not scheduled'; }
+  function meetCountdown(v) {
+    var d = meetDate(v); if (!d) return '';
+    var ms = d.getTime() - Date.now(); if (ms < 0) return 'already happened';
+    var hrs = Math.round(ms / 3600000); if (hrs < 24) return 'in ' + hrs + (hrs === 1 ? ' hour' : ' hours');
+    var days = Math.round(hrs / 24); return 'in ' + days + (days === 1 ? ' day' : ' days');
+  }
+  function MeetVisual(v, onChange) {
+    var d = meetDate(v); if (!d) return null;
+    var hr = d.getHours() % 12, mi = d.getMinutes();
+    var ha = (hr + mi / 60) * 30 * Math.PI / 180, ma = mi * 6 * Math.PI / 180;
+    var hand = function (a, len, w) { return h('line', { className: 'lp-clock-hand', x1: 28, y1: 28, x2: 28 + len * Math.sin(a), y2: 28 - len * Math.cos(a), strokeWidth: w }); };
+    var datePart = v.slice(0, 10), timePart = v.slice(11, 16) || '10:00';
+    return h(React.Fragment, null,
+      h('span', { className: 'lp-pickwrap' },
+      h('span', { className: 'lp-pickbtn', 'aria-hidden': true },
+      h('span', { className: 'lp-cal', 'aria-hidden': true },
+        h('span', { className: 'lp-cal-m' }, d.toLocaleString([], { month: 'short' })),
+        h('span', { className: 'lp-cal-d' }, d.getDate()),
+        h('span', { className: 'lp-cal-w' }, d.toLocaleString([], { weekday: 'short' })))),
+        h('input', { id: 'lp-meet-date', className: 'lp-pickin', type: 'date', 'aria-label': 'Date of the real conversation', title: 'Change the date', value: datePart, onClick: function (e) { try { e.currentTarget.showPicker(); } catch (x) {} }, onChange: function (e) { if (e.target.value) onChange(e.target.value + 'T' + timePart); } })),
+      h('span', { className: 'lp-pickwrap' },
+      h('span', { className: 'lp-pickbtn', 'aria-hidden': true },
+      h('span', { className: 'lp-clock', 'aria-hidden': true },
+        h('svg', { viewBox: '0 0 56 56' },
+          h('circle', { className: 'lp-clock-face', cx: 28, cy: 28, r: 25 }),
+          [0, 1, 2, 3].map(function (i) { var a = i * Math.PI / 2; return h('line', { key: i, className: 'lp-clock-tick', x1: 28 + 19 * Math.sin(a), y1: 28 - 19 * Math.cos(a), x2: 28 + 22 * Math.sin(a), y2: 28 - 22 * Math.cos(a) }); }),
+          hand(ha, 11, 3.5), hand(ma, 17, 2.5),
+          h('circle', { cx: 28, cy: 28, r: 2.5, style: { fill: 'var(--teal)' } })),
+        h('span', { className: 'lp-clock-t' }, d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })))),
+        h('input', { id: 'lp-meet-time', className: 'lp-pickin', type: 'time', 'aria-label': 'Time of the real conversation', title: 'Change the time', value: timePart, onClick: function (e) { try { e.currentTarget.showPicker(); } catch (x) {} }, onChange: function (e) { if (e.target.value) onChange(datePart + 'T' + e.target.value); } })));
+  }
+  function meetText(v) { var c = meetCountdown(v); return meetLabel(v) + (c ? ' (' + c + ')' : ''); }
+  var CAL_ICON = function () { return h('svg', { viewBox: '0 0 24 24', 'aria-hidden': true, fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' }, h('rect', { x: 3, y: 5, width: 18, height: 16, rx: 2 }), h('path', { d: 'M3 10h18M8 3v4M16 3v4' })); };
 
   // ---------- Prompts (Lesson v4, Persona v5, Coach v5, Coach chat new) ----------
   function portfolioJSON(p) {
     return JSON.stringify({ name: (p.name || '').trim() || 'the manager', role: p.role, industry: p.industry, direct_reports: p.reports, time_as_manager: p.tenure, priority_skill: 'Giving feedback', focus_dimension: p.focus, previous_scores: p.prev });
   }
-  function lessonPrompt(p, sc, situation) {
+  function lessonPrompt(p, sc, situation, when) {
     return 'You are the lesson writer for Practice Gym, a practice app for first-time managers. You do NOT write the theory: an expert wrote the lesson skeleton. Your job is to fill its example slots so they come from this learner\'s world.\n\n' +
       'Fill every slot:\n1. sbi: Situation, Behavior, Impact for the learner\'s own situation. Situation must say when and where. Behavior must be observable (something a camera could record). Impact must be a concrete consequence for work, customers or people. Add one open Question. Leave next_step empty: the learner agrees it with the employee.\n' +
-      '2. pairs: two weak/strong pairs. Each WEAK line must sound like a kind, well-meaning new manager and fail exactly one or two rubric dimensions; name them with the score. Never write a rude or cartoonish weak line. Each STRONG line fixes only those dimensions. Use the learner\'s industry vocabulary and names from the situation.\n' +
+      '2. pairs: one weak/strong pair. The WEAK line must sound like a kind, well-meaning new manager and fail exactly one or two rubric dimensions; name them with the score. Never write a rude or cartoonish weak line. The STRONG line fixes only those dimensions. Add "why": one sentence (max 25 words) saying what the strong line does that the weak one does not, in the rubric\'s words for the anchor it reaches. Use the learner\'s industry vocabulary and names from the situation.\n' +
       '3. check: one multiple-choice question with 3 options that tests the learner\'s focus_dimension. One correct; one that avoids; one that overreacts. One-sentence feedback per option, explaining why, without judging the learner.\n\n' +
-      'Rules: total reading time under 4 minutes (max 350 words across all text). Plain, warm, second person. No new frameworks, acronyms or theory beyond the skeleton.\n' +
+      'Rules: total reading time under 4 minutes (max 400 words across all text, including the why lines). Plain, warm, second person. No new frameworks, acronyms or theory beyond the skeleton.\n' +
       'If the situation involves harassment, discrimination, safety or legal risk, return {"escalate": true, "reason": "..."} instead of a lesson.\n' +
-      'Return only JSON of exactly this shape: {"sbi":{"situation":"","behavior":"","impact":"","question":"","next_step":""},"pairs":[{"weak":"","fails":[{"dimension":"","score":1}],"strong":""}],"check":{"question":"","options":[{"id":"a","text":"","correct":true,"feedback":""}]}}\n\n' +
-      '<learner_portfolio>' + portfolioJSON(p) + '</learner_portfolio>\n<situation>' + JSON.stringify({ text: situation, timing: 'Tomorrow' }) + '</situation>\n' +
+      'Return only JSON of exactly this shape: {"sbi":{"situation":"","behavior":"","impact":"","question":"","next_step":""},"pairs":[{"weak":"","fails":[{"dimension":"","score":1}],"strong":"","why":""}],"check":{"question":"","options":[{"id":"a","text":"","correct":true,"feedback":""}]}}\n\n' +
+      '<learner_portfolio>' + portfolioJSON(p) + '</learner_portfolio>\n<situation>' + JSON.stringify({ text: situation, timing: when || 'Tomorrow' }) + '</situation>\n' +
       '<lesson_skeleton>{"lesson_id":"sbi-4min","objective":"Use Situation-Behavior-Impact to open a feedback conversation, then ask for the employee\'s view.","key_points":["Situation: when and where it happened","Behavior: what you observed, not what you assume","Impact: the concrete effect on work, customers or people","Then ask an open question and agree the next step together"]}</lesson_skeleton>\n<rubric>\n' + RUBRIC + '\n</rubric>';
   }
   function personaRules(p, sc, lvl) {
@@ -702,11 +927,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
   // ---------- Small UI parts ----------
   function Steps(p) {
-    var items = [['setup', 'Set up'], ['learn', 'Learn'], ['practice', 'Practice'], ['coach', 'Coach']];
+    var items = [['setup', 'Set up', 'setup'], ['learn', 'Learn', 'learn'], ['practice', 'Practice', 'practice'], ['coach', 'Coach', 'coach']];
     return h('nav', { className: 'lp-steps', 'aria-label': 'Steps' }, items.map(function (it, i) {
       var can = p.allowed.indexOf(it[0]) >= 0;
       return h('button', { key: it[0], type: 'button', className: 'lp-step', 'aria-current': p.step === it[0] ? 'step' : undefined, disabled: !can, onClick: function () { p.go(it[0]); } },
-        h('span', { className: 'lp-step-n' }, i + 1), it[1]);
+        h('span', { className: 'lp-step-n', 'aria-hidden': true }, IconSvg(it[2])), it[1]);
     }));
   }
   function Thinking(p) { return h('div', { className: 'lp-thinking', role: 'status' }, h('span', { className: 'lp-dots', 'aria-hidden': true }, h('i'), h('i'), h('i')), p.children || 'Thinking'); }
@@ -719,34 +944,60 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
   var LEVEL_COPY = { LOW: ['Needs support', 'A full template, a worked example and a guided retry.'], MEDIUM: ['Developing', 'Targeted tips and a partial template; you write the line.'], HIGH: ['Demonstrated', 'Reflection questions, then a harder version.'] };
   function NextStep(p) {
-    var s = p.scaf;
-    if (s.status === 'idle') return null;
-    if (s.status === 'loading') return h('section', { className: 'pg-card' }, h(Thinking, null, 'Choosing how much support to give you next'));
-    if (s.status === 'error') return h('section', { className: 'pg-card' }, h(Err, { msg: s.msg, onRetry: p.onRerun }));
-    var d = s.data, g = d.guidance || {}, lev = s.level, copy = LEVEL_COPY[lev] || ['', ''];
-    var body;
-    if (lev === 'LOW') {
+    var o = useState(false), open = o[0], setOpen = o[1];
+    var s = p.scaf, a = p.attempt;
+    if (!a) return null;
+    var ready = s.status === 'ready';
+    var d = ready ? s.data : {}, g = d.guidance || {}, lev = ready ? s.level : null, copy = LEVEL_COPY[lev] || ['', ''];
+    var tryNext = h('div', { className: 'pg-coach-box pg-coach-next' }, h('span', { className: 'pg-label' }, 'Try next'), h('p', null, a.try_next),
+      a.rewrite ? h('div', { className: 'pg-coach-rewrite' }, '“' + a.rewrite + '”') : null);
+    var extra = null, actions = [];
+    var retryCoach = h(G.Button, { key: 'r', variant: 'primary', onClick: p.onRetryFrom }, 'Retry from turn ' + a.retry);
+    if (s.status === 'loading') { extra = h(Thinking, null, 'Choosing how much support to give you next'); actions.push(retryCoach); }
+    else if (s.status === 'error') { extra = h(Err, { msg: s.msg, onRetry: p.onRerun }); actions.push(retryCoach); }
+    else if (lev === 'LOW') {
       var t = g.template || {};
-      body = h('div', { className: 'lp-stack' },
+      extra = h('div', { className: 'lp-stack' },
         h(G.SBIFrame, { situation: t.situation, behavior: t.behavior, impact: t.impact, question: t.question }),
-        g.worked_example ? h('div', { className: 'pg-ex pg-ex-strong' }, h('span', { className: 'pg-label' }, 'Worked example'), h('q', null, g.worked_example)) : null,
-        h('div', { className: 'lp-row' }, h(G.Button, { variant: 'primary', onClick: function () { p.onRetry(s.retry, (g.reply_options || []).slice(0, 3), ''); } }, 'Guided retry from turn ' + s.retry)));
+        g.worked_example ? h('div', { className: 'pg-ex pg-ex-strong' }, h('span', { className: 'pg-label' }, 'Worked example'), h('q', null, g.worked_example)) : null);
+      actions.push(h(G.Button, { key: 'r', variant: 'primary', onClick: function () { p.onRetry(s.retry, (g.reply_options || []).slice(0, 3), ''); } }, 'Guided retry from turn ' + s.retry));
     } else if (lev === 'MEDIUM') {
-      body = h('div', { className: 'lp-stack' },
+      extra = h('div', { className: 'lp-stack' },
         h('ul', { className: 'lp-tips' }, (g.suggestions || []).map(function (x, i) { return h('li', { key: i }, x); })),
-        g.template ? h('div', { className: 'pg-hint' }, h('span', { className: 'pg-label' }, 'Fill in the blanks'), g.template) : null,
-        h('div', { className: 'lp-row' }, h(G.Button, { variant: 'primary', onClick: function () { p.onRetry(s.retry, null, g.template || ''); } }, 'Retry from turn ' + s.retry + ' with the template')));
-    } else {
-      body = h('div', { className: 'lp-stack' },
+        g.template ? h('div', { className: 'pg-hint' }, h('span', { className: 'pg-label' }, 'Fill in the blanks'), g.template) : null);
+      actions.push(h(G.Button, { key: 'r', variant: 'primary', onClick: function () { p.onRetry(s.retry, null, g.template || ''); } }, 'Retry from turn ' + s.retry + ' with the template'));
+    } else if (lev === 'HIGH') {
+      extra = h('div', { className: 'lp-stack' },
         g.validation ? h('p', { className: 'pg-p' }, g.validation) : null,
-        h('div', { className: 'pg-label pg-muted' }, 'Reflect before you level up'),
-        h('div', { className: 'lp-stack', style: { gap: 8 } }, (g.reflection_questions || []).map(function (x, i) { return h('button', { key: i, type: 'button', className: 'pg-chip lp-reflect', onClick: function () { p.onAsk('My answer to "' + x + '": '); } }, x); })),
-        h('div', { className: 'lp-row' }, s.difficulty > p.lvl ? h(G.Button, { variant: 'primary', onClick: function () { p.onLevelUp(s.difficulty); } }, 'Level up to ' + LEVELS[s.difficulty]) : h(G.Button, { variant: 'primary', onClick: function () { p.onLevelUp(p.lvl); } }, 'Try the scene again')));
-    }
+        (g.reflection_questions || []).length ? h('div', { className: 'pg-label pg-muted' }, 'Reflect before you level up') : null,
+        h('div', { className: 'lp-stack', style: { gap: 8 } }, (g.reflection_questions || []).map(function (x, i) { return h('button', { key: i, type: 'button', className: 'pg-chip lp-reflect', onClick: function () { p.onAsk('My answer to "' + x + '": '); } }, x); })));
+      actions.push(retryCoach);
+      if (s.difficulty > p.lvl) actions.push(h(G.Button, { key: 'l', onClick: function () { p.onLevelUp(s.difficulty); } }, 'Level up to ' + LEVELS[s.difficulty]));
+    } else actions.push(retryCoach);
     return h('section', { className: 'pg-card lp-stack lp-next' },
-      h('div', { className: 'lp-row-between' }, h('h2', { className: 'pg-h2' }, 'Your next step'), h('span', { className: 'lp-level lp-level-' + lev.toLowerCase() }, lev + ' · ' + copy[0])),
-      h('p', { className: 'pg-p pg-muted lp-small' }, (d.decision && d.decision.reason ? d.decision.reason + ' ' : '') + copy[1]),
-      body);
+      h('div', { className: 'lp-row-between' }, h('h2', { className: 'pg-h2 pg-h2i' }, Ico('flag'), 'Your next step'), lev ? h('span', { className: 'lp-level lp-level-' + lev.toLowerCase() }, lev + ' · ' + copy[0]) : null),
+      lev ? h('p', { className: 'pg-p pg-muted lp-small' }, (open && d.decision && d.decision.reason ? d.decision.reason + ' ' : '') + copy[1]) : null,
+      open ? h('div', { className: 'lp-stack' }, tryNext, extra,
+          h('button', { type: 'button', className: 'lp-reveal is-quiet', 'aria-expanded': true, onClick: function () { setOpen(false); } }, h('span', null, 'Hide details'), h('span', { 'aria-hidden': true }, '−')))
+        : h('button', { type: 'button', className: 'lp-reveal', 'aria-expanded': false, onClick: function () { setOpen(true); } }, h('span', null, 'Try next: see what to work on'), h('span', { 'aria-hidden': true }, '+')),
+      h('div', { className: 'lp-row' }, actions));
+  }
+
+
+  var COVER_ART = '<svg viewBox="0 0 400 440" role="img" aria-label="A person flexing both arms, with dumbbells"><rect x="70" y="40" width="260" height="380" rx="44" fill="#d6d6d2"/><polyline class="cv-zig" points="20,300 120,190 150,250 300,40 330,110 380,30"/><polyline class="cv-zig b" points="60,420 170,300 200,350 370,150"/><circle class="cv-dot" cx="24" cy="350" r="2.6"/><circle class="cv-dot" cx="40" cy="350" r="2.6"/><circle class="cv-dot" cx="56" cy="350" r="2.6"/><circle class="cv-dot" cx="72" cy="350" r="2.6"/><circle class="cv-dot" cx="88" cy="350" r="2.6"/><circle class="cv-dot" cx="104" cy="350" r="2.6"/><circle class="cv-dot" cx="120" cy="350" r="2.6"/><circle class="cv-dot" cx="136" cy="350" r="2.6"/><circle class="cv-dot" cx="24" cy="366" r="2.6"/><circle class="cv-dot" cx="40" cy="366" r="2.6"/><circle class="cv-dot" cx="56" cy="366" r="2.6"/><circle class="cv-dot" cx="72" cy="366" r="2.6"/><circle class="cv-dot" cx="88" cy="366" r="2.6"/><circle class="cv-dot" cx="104" cy="366" r="2.6"/><circle class="cv-dot" cx="120" cy="366" r="2.6"/><circle class="cv-dot" cx="136" cy="366" r="2.6"/><circle class="cv-dot" cx="24" cy="382" r="2.6"/><circle class="cv-dot" cx="40" cy="382" r="2.6"/><circle class="cv-dot" cx="56" cy="382" r="2.6"/><circle class="cv-dot" cx="72" cy="382" r="2.6"/><circle class="cv-dot" cx="88" cy="382" r="2.6"/><circle class="cv-dot" cx="104" cy="382" r="2.6"/><circle class="cv-dot" cx="120" cy="382" r="2.6"/><circle class="cv-dot" cx="136" cy="382" r="2.6"/><circle class="cv-dot" cx="24" cy="398" r="2.6"/><circle class="cv-dot" cx="40" cy="398" r="2.6"/><circle class="cv-dot" cx="56" cy="398" r="2.6"/><circle class="cv-dot" cx="72" cy="398" r="2.6"/><circle class="cv-dot" cx="88" cy="398" r="2.6"/><circle class="cv-dot" cx="104" cy="398" r="2.6"/><circle class="cv-dot" cx="120" cy="398" r="2.6"/><circle class="cv-dot" cx="136" cy="398" r="2.6"/><circle class="cv-dot" cx="24" cy="414" r="2.6"/><circle class="cv-dot" cx="40" cy="414" r="2.6"/><circle class="cv-dot" cx="56" cy="414" r="2.6"/><circle class="cv-dot" cx="72" cy="414" r="2.6"/><circle class="cv-dot" cx="88" cy="414" r="2.6"/><circle class="cv-dot" cx="104" cy="414" r="2.6"/><circle class="cv-dot" cx="120" cy="414" r="2.6"/><circle class="cv-dot" cx="136" cy="414" r="2.6"/><g class="cv-fig"><rect x="150" y="300" width="100" height="120" rx="14" class="cv-dark cv-ol"/><path d="M200 312v108" stroke="#444" stroke-width="3"/><path d="M146 176 Q200 160 254 176 L246 306 Q200 318 154 306 Z" class="cv-skin cv-ol"/><path d="M152 182 Q200 168 248 182 L244 250 Q200 262 156 250 Z" class="cv-dark cv-ol"/><path d="M178 178 L200 214 L222 178" fill="none" stroke="#e6e6e3" stroke-width="7" stroke-linejoin="round"/><path d="M148 182 L72 178 M72 178 L78 104" fill="none" stroke="#111" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/><path d="M148 182 L72 178 M72 178 L78 104" fill="none" stroke="#e6e6e3" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="108" cy="166" rx="30" ry="21" class="cv-skin cv-ol"/><ellipse cx="78" cy="98" rx="19" ry="21" class="cv-skin cv-ol"/><path d="M68 92q10 6 20 0" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M252 182 L328 178 M328 178 L322 104" fill="none" stroke="#111" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/><path d="M252 182 L328 178 M328 178 L322 104" fill="none" stroke="#e6e6e3" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="292" cy="166" rx="30" ry="21" class="cv-skin cv-ol"/><ellipse cx="322" cy="98" rx="19" ry="21" class="cv-skin cv-ol"/><path d="M312 92q10 6 20 0" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/><rect x="186" y="140" width="28" height="30" rx="8" class="cv-skin cv-ol"/><circle cx="200" cy="118" r="34" class="cv-dark cv-ol"/><circle cx="200" cy="74" r="17" class="cv-dark cv-ol"/><path d="M180 104q20 -14 40 0" fill="none" stroke="#555" stroke-width="3" stroke-linecap="round"/></g><g class="cv-db l"><g transform="translate(70 330) rotate(-18)"><rect x="-62" y="-7" width="124" height="14" rx="5" fill="#fff" class="cv-ol"/><rect x="-60" y="-34" width="20" height="68" rx="6" class="cv-dark cv-ol"/><rect x="-40" y="-26" width="14" height="52" rx="4" fill="#9a9a9a" class="cv-ol"/><rect x="40" y="-34" width="20" height="68" rx="6" class="cv-dark cv-ol"/><rect x="26" y="-26" width="14" height="52" rx="4" fill="#9a9a9a" class="cv-ol"/></g></g><g class="cv-db r"><g transform="translate(318 360) rotate(18)"><rect x="-62" y="-7" width="124" height="14" rx="5" fill="#fff" class="cv-ol"/><rect x="-60" y="-34" width="20" height="68" rx="6" class="cv-dark cv-ol"/><rect x="-40" y="-26" width="14" height="52" rx="4" fill="#9a9a9a" class="cv-ol"/><rect x="40" y="-34" width="20" height="68" rx="6" class="cv-dark cv-ol"/><rect x="26" y="-26" width="14" height="52" rx="4" fill="#9a9a9a" class="cv-ol"/></g></g></svg>';
+  function Cover(p) {
+    useEffect(function () { var b = document.getElementById('cv-go'); if (b) b.focus(); }, []);
+    return h('main', { className: 'cv' },
+      h('section', { className: 'cv-card', 'aria-labelledby': 'cv-title' },
+        h('div', null,
+          h('span', { className: 'cv-kicker' }, 'Feedback training for new managers'),
+          h('h1', { id: 'cv-title', className: 'cv-title' }, h('span', null, 'Practice'), h('span', null, 'Gym')),
+          h('p', { className: 'cv-tag' }, 'Rehearse the hard conversation before it happens. Warm up, practice with an AI employee, and get coached.'),
+          h('ul', { className: 'cv-steps', 'aria-label': 'How it works' }, ['Set up', 'Learn', 'Practice', 'Coach'].map(function (t, i) { return h('li', { key: t }, (i + 1) + ' · ' + t); })),
+          h('button', { id: 'cv-go', type: 'button', className: 'cv-go', onClick: p.onStart },
+            h('svg', { viewBox: '0 0 24 24', 'aria-hidden': true, fill: 'none', stroke: 'currentColor', strokeWidth: 2.4, strokeLinecap: 'round', strokeLinejoin: 'round' }, h('path', { d: 'M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12' })),
+            'Start training')),
+        h('div', { className: 'cv-art', dangerouslySetInnerHTML: { __html: COVER_ART } })));
   }
 
   // ---------- App ----------
@@ -773,6 +1024,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
     var st = useState('setup'), step = st[0], setStep = st[1];
     useEffect(function () { try { window.scrollTo(0, 0); } catch (e) {} }, [step]);
+    var cvs = useState(true), showCover = cvs[0], setShowCover = cvs[1];
+    var mt = useState(defaultMeet()), meet = mt[0], setMeet = mt[1];
     var pf = useState({ name: 'Jordan', role: 'Customer Success team lead', industry: 'B2B software (customer success)', reports: 5, tenure: '3 months', focus: 'Two-way dialogue', prev: { 'Two-way dialogue': 1, 'Specificity': 2 } }), prof = pf[0], setProf = pf[1];
     var sci = useState('P1'), scId = sci[0], setScId = sci[1];
     var lv = useState(1), lvl = lv[0], setLvl = lv[1];
@@ -786,7 +1039,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     useEffect(function () { setSituation(sc.situation); setLesson({ status: 'idle' }); setLessonStep(0); }, [scId]);
     function buildLesson() {
       setLesson({ status: 'loading' }); setLessonStep(0);
-      call('Lesson Generator', lessonPrompt(prof, sc, situation), { modelTier: 'default', cache: false }, true).then(function (j) {
+      call('Lesson Generator', lessonPrompt(prof, sc, situation, meetText(meet)), { modelTier: 'default', cache: false }, true).then(function (j) {
         if (j && j.escalate) setLesson({ status: 'escalate', reason: j.reason || '' });
         else if (j && j.sbi && j.pairs && j.check) setLesson({ status: 'ready', data: j });
         else setLesson({ status: 'error', msg: 'The lesson came back incomplete. Try again.' });
@@ -902,6 +1155,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         if (e.code !== 'cancelled') setChat(hist.concat(keep).concat([{ role: 'assistant', content: errCopy(e), error: true }]));
       });
     }
+    var ev = useState(false), showEvidence = ev[0], setShowEvidence = ev[1];
+    var ao = useState(false), askOpen = ao[0], setAskOpen = ao[1];
+    useEffect(function () { if (step !== 'coach') setAskOpen(false); }, [step]);
     function suggestions() {
       if (!cur) return [];
       var low = cur.scores.filter(function (s) { return s.score != null; }).sort(function (a, b) { return a.score - b.score; })[0];
@@ -921,24 +1177,35 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     if (step === 'setup') {
       view = h('div', { className: 'lp-stack' },
         h('section', { className: 'pg-card lp-stack' },
-          h('div', { className: 'lp-row-between' }, h('h2', { className: 'pg-h2' }, 'You are the manager'), h('span', { className: 'pg-muted lp-small' }, 'From your portfolio')),
+          h('div', { className: 'lp-row-between' }, h('h2', { className: 'pg-h2 pg-h2i' }, Ico('manager'), 'You are the manager'), h('span', { className: 'pg-muted lp-small' }, 'From your portfolio')),
           h('div', { className: 'lp-grid2' },
             h('label', { className: 'lp-field', htmlFor: 'lp-name' }, h('span', null, 'Your name'), h('input', { id: 'lp-name', className: 'lp-input', value: prof.name, onChange: function (e) { setProf(Object.assign({}, prof, { name: e.target.value })); }, onBlur: function (e) { var v = e.target.value.trim(); setProf(Object.assign({}, prof, { name: v || 'Jordan' })); } })),
             h('label', { className: 'lp-field', htmlFor: 'lp-role' }, h('span', null, 'Your role'), h('input', { id: 'lp-role', className: 'lp-input', value: prof.role, onChange: function (e) { setProf(Object.assign({}, prof, { role: e.target.value })); } }))),
-          h('p', { className: 'pg-p lp-small' }, h('b', null, 'Focus area: ' + prof.focus), h('span', { className: 'pg-muted' }, ' · last score ' + (prof.prev[prof.focus] != null ? prof.prev[prof.focus] + '/4' : 'none') + ' · ' + prof.reports + ' reports · ' + prof.tenure + ' as a manager'))),
+          h('p', { className: 'pg-p lp-small' }, h('b', null, 'Focus area: ' + prof.focus), h('span', { className: 'pg-muted' }, ' · last score ' + (prof.prev[prof.focus] != null ? prof.prev[prof.focus] + '/4' : 'none') + ' · ' + prof.reports + ' reports · ' + prof.tenure + ' as a manager')),
+          h('div', { className: 'lp-meet' },
+            MeetVisual(meet, setMeet),
+            h('div', { className: 'lp-meet-side' },
+              h('span', { className: 'lp-meet-title' }, 'Real conversation with ' + first(sc.persona)),
+              meetCountdown(meet) ? h('span', { className: 'lp-meet-pill' }, meetCountdown(meet)) : null))),
         h('section', { className: 'lp-stack' },
-          h('h2', { className: 'pg-h2' }, 'Pick a situation'),
+          h('h2', { className: 'pg-h2 pg-h2i' }, Ico('target'), 'Pick a situation'),
           h('div', { className: 'lp-cards' }, SCENARIOS.map(function (s) {
             var on = s.id === scId;
             return h('button', { key: s.id, type: 'button', className: 'lp-scn', 'aria-pressed': on, onClick: function () { setScId(s.id); resetScene(); } },
-              h('span', { className: 'pg-label pg-muted' }, s.persona + ' · ' + s.short),
+              SCENE_ART[s.id] ? h('span', { className: 'lp-scn-art', dangerouslySetInnerHTML: { __html: SCENE_ART[s.id] } }) : null,
               h('span', { className: 'lp-scn-title' }, s.title),
-              h('span', { className: 'lp-small pg-muted' }, s.publicFacts));
-          }))),
+              h('span', { className: 'pg-label pg-muted' }, s.persona + ' · ' + s.short));
+          })),
+          h('p', { className: 'lp-sitfacts', 'aria-live': 'polite' }, h('b', null, 'What happened: '), sc.publicFacts)),
         h('section', { className: 'pg-card lp-stack' },
-          h('div', { className: 'lp-row-between' }, h('h2', { className: 'pg-h2' }, 'Difficulty'), h(Seg, { label: 'Difficulty', value: lvl, onChange: function (v) { setLvl(v); resetScene(); }, options: [[1, 'Warm-up'], [2, 'Realistic'], [3, 'Tough']] })),
-          h('p', { className: 'pg-p lp-small' }, h('b', null, first(sc.persona) + '\'s first reaction: '), sc.levels[lvl][0], lvl === 3 ? h('span', { className: 'pg-muted' }, ' The openness meter is hidden at Tough.') : null),
-          h('label', { className: 'lp-check', htmlFor: 'lp-fast' }, h('input', { id: 'lp-fast', type: 'checkbox', checked: fastPersona, onChange: function (e) { setFast(e.target.checked); } }), h('span', null, 'Faster replies from ' + first(sc.persona) + ' (uses the quick model; uncheck for the deeper, slower one used in testing)'))),
+          h('div', { className: 'lp-row-between' },
+            h('div', null, h('h2', { className: 'pg-h2 pg-h2i' }, Ico('gauge'), 'Difficulty'), h('p', { className: 'pg-p pg-muted lp-small', style: { margin: 0 } }, 'How hard ' + first(sc.persona) + ' is to talk to')),
+            h(Seg, { label: 'Difficulty', value: lvl, onChange: function (v) { setLvl(v); resetScene(); }, options: [[1, 'Warm-up'], [2, 'Realistic'], [3, 'Tough']] })),
+          h('p', { className: 'pg-p', style: { margin: 0 } }, h('b', null, LEVELS[lvl] + ': '), [
+            '',
+            'Open and easy to reach. A meter shows how open ' + first(sc.persona) + ' is. Best for a first try.',
+            'Pushes back before opening up, like most real conversations. The meter is shown.',
+            'Guarded and quick to shut down. No meter, so you read their replies.'][lvl])),
         h('div', { className: 'lp-row' },
           h(G.Button, { variant: 'primary', onClick: function () { setStep('learn'); } }, 'Start with the 4-minute lesson'),
           h(G.Button, { onClick: function () { setStep('practice'); } }, 'Skip to practice')));
@@ -955,10 +1222,20 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       if (lesson.status === 'escalate') body = h('div', { className: 'lp-stack' }, h(G.HintCard, { label: 'This needs HR, not a practice lesson' }, lesson.reason), h('div', { className: 'lp-row' }, h(G.Button, { onClick: function () { setLesson({ status: 'idle' }); } }, 'Edit the situation')));
       if (lesson.status === 'ready') {
         var pages = [
-          h('div', { key: 0, className: 'lp-stack' }, h('h2', { className: 'pg-h2' }, 'Three parts, then a question'), h('p', { className: 'pg-p' }, 'Here is your situation in that shape. You will agree the next step together with ' + first(sc.persona) + ', so it is left open.'),
+          h('div', { key: 0, className: 'lp-stack' }, h('h2', { className: 'pg-h2 pg-h2i' }, Ico('layers'), 'Three parts, then a question'), h('p', { className: 'pg-p' }, 'Here is your situation in that shape. You will agree the next step together with ' + first(sc.persona) + ', so it is left open.'),
             h(G.SBIFrame, { situation: L.sbi.situation, behavior: L.sbi.behavior, impact: L.sbi.impact, question: L.sbi.question, nextStep: '' })),
-          h('div', { key: 1, className: 'lp-stack' }, h('div', { className: 'lp-row' }, h('h2', { className: 'pg-h2' }, 'Weak vs. strong'), h(G.Badge, { tone: 'amber' }, 'From your situation')),
-            (L.pairs || []).slice(0, 2).map(function (pr, i) { var f = (pr.fails || []).map(function (x) { return x.dimension + ' ' + x.score + '/4'; }).join(', '); return h(G.ExampleCompare, { key: i, weak: pr.weak, strong: pr.strong, weakNote: f ? 'Fails: ' + f : null }); })),
+          h('div', { key: 1, className: 'lp-stack' }, h('div', { className: 'lp-row' }, h('h2', { className: 'pg-h2 pg-h2i' }, Ico('scale'), 'Weak vs. strong'), h(G.Badge, { tone: 'amber' }, 'From your situation')),
+            (L.pairs || []).slice(0, 1).map(function (pr, i) {
+              var fails = pr.fails || [];
+              var f = fails.map(function (x) { var a = (ANCHORS[x.dimension] || {})[x.score]; return x.dimension + ' ' + x.score + '/4' + (a ? ' (' + a + ')' : ''); }).join(', ');
+              var peek = fails.filter(function (x) { return ANCHORS[x.dimension]; }).map(function (x) {
+                var a = ANCHORS[x.dimension];
+                return h('details', { key: x.dimension, className: 'lp-rubric-peek' }, h('summary', null, 'See the rubric for ' + x.dimension),
+                  h('ol', null, [1, 2, 3, 4].map(function (n) { return h('li', { key: n, className: n === Number(x.score) ? 'is-weak' : n === 4 ? 'is-top' : '' }, n + '/4 · ' + a[n] + (n === Number(x.score) ? ' (the weaker line)' : '')); })));
+              });
+              return h(G.ExampleCompare, { key: i, weak: pr.weak, strong: pr.strong, weakNote: f ? 'Fails: ' + f : null, strongNote: pr.why || null, extra: peek.length ? h('div', { className: 'lp-stack', style: { gap: 6 } }, peek) : null });
+            }),
+            h('p', { className: 'lp-note' }, 'These lines are examples to learn from, not scripts. In practice the coach scores your whole conversation, including how you respond to what ' + first(sc.persona) + ' says, so copying a stronger line on its own will not guarantee a high score.')),
           h('div', { key: 2, className: 'lp-stack' }, h(G.KnowledgeCheck, { question: L.check.question, correctId: ((L.check.options || []).filter(function (o) { return o.correct; })[0] || {}).id, options: (L.check.options || []).map(function (o, i) { return { id: o.id || String(i), text: o.text, feedback: o.feedback }; }) }))
         ];
         body = h('div', { className: 'lp-stack' },
@@ -970,7 +1247,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
             h(G.Button, { variant: 'ghost', onClick: buildLesson }, 'Rebuild lesson')));
       }
       view = h('div', { className: 'lp-stack' },
-        h(G.LessonCard, { minutes: 4, skill: 'Giving feedback', personalized: lesson.status === 'ready' ? 'situation' : null, title: sc.lesson, summary: 'Built live from your situation and your focus area, ' + prof.focus + '.' }),
+        h(G.LessonCard, { icon: Ico('learn'), minutes: 4, skill: 'Giving feedback', personalized: lesson.status === 'ready' ? 'situation' : null, title: sc.lesson, summary: 'Built live from your situation and your focus area, ' + prof.focus + '.' }),
         h('section', { className: 'pg-card' }, body));
     }
 
@@ -978,8 +1255,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       var draftLine = lesson.status === 'ready' && turns.length === 0 ? [lesson.data.sbi.situation, lesson.data.sbi.behavior, lesson.data.sbi.impact, lesson.data.sbi.question].filter(Boolean).join(' ') : null;
       var replied = turns.filter(function (t) { return t.reply; }).length;
       view = h('div', { className: 'lp-stack' },
-        h(G.ScenarioCard, { title: sc.title, persona: sc.persona, role: sc.role, difficulty: lvl, reaction: sc.levels[lvl][0].replace(/\.$/, ''), situation: sc.publicFacts }),
-        h('div', { className: 'lp-goals' }, GOALS.map(function (g, i) { return h('span', { key: i, className: 'lp-goal' + (i === 1 ? ' is-focus' : '') }, (i + 1) + '. ' + g + (i === 1 ? ' · your focus' : '')); })),
+        h(G.ScenarioCard, { icon: Ico('practice'), title: sc.title, persona: sc.persona, role: sc.role, difficulty: lvl, reaction: sc.levels[lvl][0].replace(/\.$/, ''), situation: sc.publicFacts }),
         h('section', { className: 'lp-chatbox' },
           h('div', { className: 'lp-chathead' }, h(G.PersonaHeader, { name: sc.persona, role: sc.short, openness: openness, showMeter: lvl !== 3 })),
           h('div', { className: 'lp-chatlog', 'aria-live': 'polite' },
@@ -998,61 +1274,62 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
               h('div', { ref: chatEnd }))),
           h('div', { className: 'lp-compose' },
             h(Err, { msg: err }),
-            draftLine ? h('button', { type: 'button', className: 'pg-chip lp-draftchip', onClick: function () { setDraft(draftLine); } }, 'Use my lesson draft') : null,
+            h('div', { className: 'lp-row-between' },
+              draftLine ? h('button', { type: 'button', className: 'pg-chip lp-draftchip', onClick: function () { setDraft(draftLine); } }, 'Use my lesson draft') : h('span', null),
+              h('button', { type: 'button', className: 'lp-hintbtn', onClick: askHint, disabled: !!busy || ended || aiState !== 'ready' }, h('svg', { viewBox: '0 0 24 24', 'aria-hidden': true, fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' }, h('path', { d: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z' })), 'Not sure what to say? Get a hint')),
             guided && !busy ? h('div', { className: 'lp-stack', style: { gap: 8 } }, h('div', { className: 'pg-label pg-muted' }, 'Guided retry · pick the reply you would give'), h(G.ReplyChoices, { options: guided.map(function (o) { return o.text; }), onChoose: function (o) { send(o); } })) : null,
             h('label', { className: 'lp-sr', htmlFor: 'lp-msg' }, 'Your message to ' + first(sc.persona)),
             h('textarea', { id: 'lp-msg', className: 'pg-textarea lp-msg', rows: 3, placeholder: ended ? 'The conversation has ended. Get coaching below.' : 'Type what you would say to ' + first(sc.persona) + '. Enter to send, Shift+Enter for a new line.', value: draft, disabled: ended || aiState !== 'ready',
               onChange: function (e) { setDraft(e.target.value); }, onKeyDown: function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } } }),
             h('div', { className: 'lp-row' },
-              busy === 'persona' ? h(G.Button, { onClick: stop }, 'Stop') : h(G.Button, { variant: 'primary', onClick: function () { send(); }, disabled: !draft.trim() || ended || !!busy || aiState !== 'ready' }, 'Send'),
-              h(G.Button, { variant: 'ghost', onClick: askHint, disabled: !!busy || ended || aiState !== 'ready' }, 'Hint'),
+              h(G.Button, { variant: 'ghost', onClick: function () { resetScene(); }, disabled: !!busy || !turns.length }, 'Start over'),
+              h(G.Button, { variant: 'accent', onClick: getCoaching, disabled: !!busy || !replied || aiState !== 'ready' }, 'End and get coaching'),
               h('span', { className: 'lp-spacer' }),
-              h(G.Button, { onClick: function () { resetScene(); }, disabled: !!busy || !turns.length }, 'Start over'),
-              h(G.Button, { variant: 'accent', onClick: getCoaching, disabled: !!busy || !replied || aiState !== 'ready' }, 'End and get coaching')))));
+              busy === 'persona' ? h(G.Button, { onClick: stop }, 'Stop') : h(G.Button, { variant: 'primary', onClick: function () { send(); }, disabled: !draft.trim() || ended || !!busy || aiState !== 'ready' }, 'Send')))));
     }
 
     if (step === 'coach') {
       var main;
       if (coach.status === 'loading') main = h('section', { className: 'pg-card' }, h(Thinking, null, 'The coach is scoring your conversation against the 8-dimension rubric (usually 20 to 60 seconds)'));
       else if (coach.status === 'error') main = h('section', { className: 'pg-card' }, h(Err, { msg: coach.msg, onRetry: getCoaching }));
-      else if (cur) main = h('div', { className: 'lp-coachgrid' },
+      else if (cur) main = h('div', { className: 'lp-coachsolo' },
         h('div', { className: 'lp-stack lp-min0' },
+          meetDate(meet) ? h('div', { className: 'lp-meet-banner' }, CAL_ICON(), h('span', null, h('b', null, 'Real conversation with ' + first(sc.persona) + ': '), meetText(meet) + '. Use the next step below to get ready.')) : null,
           h('section', { className: 'pg-card lp-stack' },
             h('div', { className: 'lp-row-between' },
-              h('div', null, h('div', { className: 'pg-label pg-muted' }, 'Attempt ' + cur.n + ' · ' + cur.scenario + ' · ' + cur.level), h('div', { className: 'pg-h1' }, cur.total + ' / 32')),
+              h('div', null, h('div', { className: 'pg-label pg-muted' }, 'Attempt ' + cur.n + ' · ' + cur.scenario + ' · ' + cur.level), h('div', { className: 'lp-scoreline' }, Ico('trophy', 'dark'), h('div', { className: 'pg-h1' }, cur.total + ' / 32'))),
               h('div', { className: 'lp-focus' }, h('div', { className: 'pg-label pg-muted' }, prof.focus + ' · focus'), h('b', null, (cur.focusScore != null ? cur.focusScore : '–') + '/4'), cur.delta != null ? h('span', { className: cur.delta > 0 ? 'lp-up' : 'pg-muted' }, cur.delta > 0 ? ' +' + cur.delta + ' vs last time' : cur.delta === 0 ? ' no change yet' : ' ' + cur.delta + ' vs last time') : null)),
-            h(G.CoachFeedback, { strength: cur.strength, improve: cur.try_next, rewrite: cur.rewrite, onRetry: function () { retryFrom(cur); }, retryLabel: 'Retry from turn ' + cur.retry, onContinue: function () { resetScene(); setStep('practice'); }, continueLabel: 'Start the scene over' })),
-          h(NextStep, { scaf: scaf, persona: first(sc.persona), lvl: lvl, onRetry: retryAt, onLevelUp: levelUp, onAsk: function (t) { setQ(t); var el = document.getElementById('lp-q'); if (el) el.focus(); }, onRerun: function () { runScaffold(cur, cur.turns); } }),
-          h('section', { className: 'pg-card' }, h('div', { className: 'pg-label pg-muted', style: { marginBottom: 4 } }, 'Rubric, with the evidence the coach used'), h(G.RubricScore, { dimensions: cur.scores })),
+            h('div', { className: 'pg-coach-box pg-coach-strength' }, h('span', { className: 'pg-label' }, 'Strength'), h('p', null, cur.strength))),
+          h('section', { className: 'pg-card' },
+            h('div', { className: 'lp-row-between', style: { marginBottom: 4 } }, h('div', { className: 'pg-h2 pg-h2i' }, Ico('rubric'), 'Rubric'), h(G.Button, { variant: 'ghost', 'aria-expanded': showEvidence, onClick: function () { setShowEvidence(!showEvidence); } }, showEvidence ? 'Hide the evidence' : 'Show the evidence the coach used')),
+            h(G.RubricScore, { dimensions: cur.scores, showEvidence: showEvidence })),
+          h(NextStep, { scaf: scaf, attempt: cur, onRetryFrom: function () { retryFrom(cur); }, persona: first(sc.persona), lvl: lvl, onRetry: retryAt, onLevelUp: levelUp, onAsk: function (t) { setQ(t); setAskOpen(true); setTimeout(function () { var el = document.getElementById('lp-q'); if (el) el.focus(); }, 0); }, onRerun: function () { runScaffold(cur, cur.turns); } }),
           attempts.length > 1 ? h('section', { className: 'pg-card lp-stack' }, h('div', { className: 'pg-label pg-muted' }, 'Your attempts'),
             h('table', { className: 'lp-table' }, h('thead', null, h('tr', null, h('th', null, '#'), h('th', null, 'Situation'), h('th', null, 'Total'), h('th', null, prof.focus))),
               h('tbody', null, attempts.map(function (a) { return h('tr', { key: a.n }, h('td', null, a.n), h('td', null, a.scenario + ' · ' + a.level), h('td', null, a.total + '/32'), h('td', null, (a.focusScore != null ? a.focusScore : '–') + '/4')); })))) : null),
-        h('section', { className: 'pg-card lp-stack lp-askcoach lp-min0' },
-          h('div', null, h('h2', { className: 'pg-h2' }, 'Ask the coach'), h('p', { className: 'pg-p pg-muted lp-small' }, 'Ask about your score, what to say, or what to do if ' + first(sc.persona) + ' reacts differently. The coach has your transcript and its feedback.')),
+        askOpen ? h('section', { id: 'lp-askdrawer', className: 'pg-card lp-stack lp-askcoach lp-drawer lp-min0', role: 'dialog', 'aria-label': 'Ask the coach' },
+          h('div', null, h('div', { className: 'lp-row-between' }, h('h2', { className: 'pg-h2 pg-h2i' }, Ico('chat'), 'Ask the coach'), h(G.Button, { variant: 'ghost', onClick: function () { setAskOpen(false); } }, 'Close')), h('p', { className: 'pg-p pg-muted lp-small' }, 'Ask about your score, what to say, or what to do if ' + first(sc.persona) + ' reacts differently. The coach has your transcript and its feedback.')),
           h('div', { className: 'pg-chat lp-coachlog', 'aria-live': 'polite' },
             chat.map(function (m, i) { return m.role === 'user' ? h(G.ChatBubble, { key: i, from: 'manager' }, m.content) : h('div', { key: i, className: 'lp-coachmsg' + (m.error ? ' is-err' : '') }, h('span', { className: 'pg-msg-who' }, 'Coach'), m.content); }),
             chatBusy ? (streamText ? h('div', { className: 'lp-coachmsg' }, h('span', { className: 'pg-msg-who' }, 'Coach'), streamText) : h(Thinking, null, 'Coach is thinking')) : null),
           h('div', { className: 'lp-row', style: { gap: 8 } }, suggestions().map(function (s, i) { return h('button', { key: i, type: 'button', className: 'pg-chip', disabled: chatBusy, onClick: function () { askCoach(s); } }, s); })),
           h('label', { className: 'lp-sr', htmlFor: 'lp-q' }, 'Your question for the coach'),
           h('textarea', { id: 'lp-q', className: 'pg-textarea', rows: 2, placeholder: 'Ask a follow-up question. Enter to send.', value: q, disabled: aiState !== 'ready', onChange: function (e) { setQ(e.target.value); }, onKeyDown: function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); askCoach(); } } }),
-          h('div', { className: 'lp-row' }, chatBusy ? h(G.Button, { onClick: function () { if (chatCtl.current) chatCtl.current.abort(); } }, 'Stop') : h(G.Button, { variant: 'primary', onClick: function () { askCoach(); }, disabled: !q.trim() || aiState !== 'ready' }, 'Ask'))));
+          h('div', { className: 'lp-row' }, chatBusy ? h(G.Button, { onClick: function () { if (chatCtl.current) chatCtl.current.abort(); } }, 'Stop') : h(G.Button, { variant: 'primary', onClick: function () { askCoach(); }, disabled: !q.trim() || aiState !== 'ready' }, 'Ask'))) : null,
+        h('button', { type: 'button', className: 'lp-coachfab', 'aria-expanded': askOpen, 'aria-controls': 'lp-askdrawer', onClick: function () { setAskOpen(!askOpen); } },
+          h('svg', { viewBox: '0 0 24 24', 'aria-hidden': true, fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' }, h('path', { d: 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z' }), h('path', { d: 'M9 10h6M9 13.5h4' })),
+          askOpen ? 'Close coach' : 'Ask the coach'));
       view = main || h('section', { className: 'pg-card' }, 'Finish a conversation in Practice to get coaching.');
     }
 
+    if (showCover) return h('div', { className: 'lp-app' }, h(Cover, { onStart: function () { setShowCover(false); setStep('setup'); } }));
     return h('div', { className: 'lp-app' },
       h('header', { className: 'lp-top' },
         h('div', { className: 'lp-brand' }, h('span', { className: 'pg-serif lp-name' }, 'Practice Gym'), h(G.Badge, { tone: 'teal' }, 'Live prototype')),
         h(Steps, { step: step, go: setStep, allowed: allowed })),
       h('main', { className: 'lp-main' },
         aiBanner,
-        view,
-        h('section', { className: 'lp-behind' },
-          h('label', { className: 'lp-check', htmlFor: 'lp-log' }, h('input', { id: 'lp-log', type: 'checkbox', checked: showLog, onChange: function (e) { setShowLog(e.target.checked); } }), h('span', null, 'Show the AI calls behind each step (prompt sent, reply returned)')),
-          showLog ? h('div', { className: 'lp-stack' }, log.length ? log.map(function (e, i) {
-            return h('details', { key: log.length - i, className: 'lp-call' }, h('summary', null, e.at + ' · ' + e.kind + ' · ' + e.tier + ' model' + (e.output == null ? ' · waiting' : '')),
-              h('div', { className: 'lp-callgrid' }, h('div', { className: 'lp-min0' }, h('div', { className: 'pg-label pg-muted' }, 'Sent'), h('pre', { className: 'lp-pre' }, e.input)), h('div', { className: 'lp-min0' }, h('div', { className: 'pg-label pg-muted' }, 'Returned'), h('pre', { className: 'lp-pre' }, e.output == null ? '...' : e.output))));
-          }) : h('p', { className: 'pg-p pg-muted lp-small' }, 'No calls yet. Each lesson, reply, hint, score and coach answer will appear here.')) : null,
-          h('p', { className: 'pg-p pg-muted lp-small' }, 'Prompts: Employee Persona v5, Coach v5 and Adaptive Scaffolding v2 as tested in the Prompt Lab, and Lesson Generator v4. Two small fixes found in testing are added but not yet re-tested: the lesson\'s Situation must say when and where, and the coach\'s rewrite line may use only facts from the transcript. The "Ask the coach" conversation uses a new prompt that has not been tested yet. Each AI call uses your own Claude account.'))));
+        view));
   }
 
   ReactDOM.createRoot(document.getElementById('root')).render(h(App));
