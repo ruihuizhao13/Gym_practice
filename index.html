@@ -291,7 +291,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .ill-amber { fill: var(--amber); }
 .ill-amber-soft { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 3; stroke-linejoin: round; }
 .ill-paper { fill: var(--surface-raised); stroke: var(--teal); stroke-width: 3; stroke-linejoin: round; }
-.lp-sitfacts { margin: 0; font-size: 15px; line-height: 22px; }
+.lp-sitfacts { margin: 0; padding: 14px 16px; border-radius: var(--radius-lg); background: var(--teal-soft); border: 2px solid var(--line-strong); font-size: 15px; line-height: 22px; display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; }
+.lp-sitfacts dt { font-weight: 700; }
+.lp-sitfacts dd { margin: 0; }
+@media (max-width: 560px) { .lp-sitfacts { grid-template-columns: 1fr; gap: 2px; } .lp-sitfacts dd { margin-bottom: 8px; } }
 .lp-meet { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 14px; border-radius: var(--radius-md); background: var(--teal-soft); }
 .lp-meet svg { width: 22px; height: 22px; flex: none; color: var(--teal); }
 .lp-meet-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 220px; }
@@ -712,7 +715,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   // ---------- Content: scenarios (from the Scenario library) ----------
   var LEVELS = ['', 'Warm-up', 'Realistic', 'Tough'];
   var SCENARIOS = [
-    { id: 'P1', title: 'The late client report', persona: 'Priya Shah', role: 'CS analyst, 2 years on the team', short: 'CS analyst', lesson: 'SBI in four minutes',
+    { id: 'P1', brief: { who: "Priya Shah, a CS analyst who has been on your team for 2 years.", what: "Her Northwind usage report was due Tuesday but arrived Thursday, with no warning. You had to ask the client for an extension before their board meeting. It is her first late report this quarter.", goal: "Tell Priya what happened and how it affected the client, hear why it was late, and agree together how to avoid it next time." }, title: 'The late client report', persona: 'Priya Shah', role: 'CS analyst, 2 years on the team', short: 'CS analyst', lesson: 'SBI in four minutes',
       opener: 'Hi {m}, you wanted to chat?', openerNote: 'sits down, laptop open',
       publicFacts: "Priya's Northwind usage report was due Tuesday and arrived Thursday with no heads-up. The manager had to ask the client for an extension before their board meeting. It is her first late report this quarter.",
       privateBg: "Northwind's admin changed their export format; you spent Monday rebuilding the dashboard and didn't want to 'bother' a new manager. You're afraid of looking incapable.",
@@ -720,7 +723,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
                 2: ['Apologise, then quietly blame the client.', 'The manager acknowledges the format change is real.', 'The manager dismisses the client issue.'],
                 3: ['"Other people miss deadlines too."', 'The manager stays on this one event and asks for your side twice.', 'The manager compares you to teammates.'] },
       situation: "Priya (CS analyst) sent the Northwind usage report two days late with no heads-up. I had to ask the client for an extension before their board meeting. I'm talking to her tomorrow and I don't want to sound like I'm attacking her." },
-    { id: 'P2', title: 'Your former peer', persona: 'Marcus Webb', role: 'senior CSM, your peer until 3 months ago', short: 'Senior CSM', lesson: 'Behavior, not identity',
+    { id: 'P2', brief: { who: "Marcus Webb, a senior CSM. He was your peer until you were promoted 3 months ago.", what: "In the last two team meetings he cut off Jun, a new hire, three times and brushed off her renewal idea with \"we tried that already\". Jun then asked you if she should stop sharing ideas.", goal: "Name the specific meeting moments and their effect on Jun, without pulling rank, and agree how Marcus will make room for others." }, title: 'Your former peer', persona: 'Marcus Webb', role: 'senior CSM, your peer until 3 months ago', short: 'Senior CSM', lesson: 'Behavior, not identity',
       opener: "Hey. What's up?", openerNote: 'leans back, arms loose',
       publicFacts: "In the last two team meetings Marcus cut off Jun (a new hire) mid-sentence three times and said \"we tried that already\" to her renewal idea. Jun asked the manager afterwards whether she should stop sharing ideas.",
       privateBg: "You applied for the lead role the manager got. You believe you're protecting the team from rookie mistakes, and you see this feedback as power going to their head.",
@@ -728,7 +731,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
                 2: ['"Are you serious? It\'s a meeting."', 'The manager acknowledges the change in your relationship directly.', 'The manager avoids the awkwardness.'],
                 3: ['Raise the promotion: "You got the job, fine, but..."', 'The manager stays calm and returns to the behavior.', 'The manager defends the promotion.'] },
       situation: "Marcus, my former peer, cut off our new hire Jun three times in team meetings and dismissed her renewal idea. Jun asked me if she should stop sharing ideas. It's awkward because we were peers until I got promoted." },
-    { id: 'P3', title: 'The quiet slip', persona: 'Dana Okafor', role: 'onboarding specialist, usually thorough', short: 'Onboarding specialist', lesson: 'When they go quiet',
+    { id: 'P3', brief: { who: "Dana Okafor, an onboarding specialist who is usually very thorough. She tends to go quiet in hard conversations.", what: "This month she skipped the kickoff checklist for two new accounts. One client went live without SSO set up and complained to the VP.", goal: "Raise the missed checklist gently, give Dana room to talk when she goes quiet, and find out what got in the way." }, title: 'The quiet slip', persona: 'Dana Okafor', role: 'onboarding specialist, usually thorough', short: 'Onboarding specialist', lesson: 'When they go quiet',
       opener: 'Hi.', openerNote: 'sits, hands in lap, waits',
       publicFacts: "Dana skipped the kickoff checklist for two new accounts this month; one client went live without SSO configured and escalated to the VP.",
       privateBg: "You were given two extra accounts during a teammate's leave and were afraid to say you were overloaded.",
@@ -736,7 +739,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
                 2: ['Long silence, then "I know."', 'The manager asks an open question about workload.', 'The manager asks yes/no questions.'],
                 3: ['Silence for two turns ("..." only).', 'The manager says it is fine to think and offers to continue tomorrow.', 'The manager pushes for an answer.'] },
       situation: "Dana skipped the kickoff checklist on two new accounts and one client went live without SSO and escalated. She's usually really thorough, and she tends to go quiet in hard conversations." },
-    { id: 'P5', title: '"Everyone does it"', persona: 'Sam Rivera', role: 'account manager, strong renewal numbers', short: 'Account manager', lesson: 'Responding to defensiveness',
+    { id: 'P5', brief: { who: "Sam Rivera, an account manager with strong renewal numbers.", what: "He logged only 4 of his 15 customer calls in the CRM this month. His renewal forecasts were wrong twice, so finance had to redo the quarterly forecast.", goal: "Link the missing call logs to the forecast problem, stay calm if he says \"everyone does it\", and agree what he will log from now on." }, title: '"Everyone does it"', persona: 'Sam Rivera', role: 'account manager, strong renewal numbers', short: 'Account manager', lesson: 'Responding to defensiveness',
       opener: "Hey, what's going on? I've got a call in twenty.", openerNote: 'glances at phone',
       publicFacts: "Sam logged 4 of his 15 customer calls in the CRM this month; renewal forecasts for his accounts were wrong twice, and finance had to redo the quarterly forecast.",
       privateBg: "You think CRM logging is busywork and your renewal numbers prove you're fine. You're partly right that the team's logging is inconsistent.",
@@ -1196,7 +1199,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
               h('span', { className: 'lp-scn-title' }, s.title),
               h('span', { className: 'pg-label pg-muted' }, s.persona + ' · ' + s.short));
           })),
-          h('p', { className: 'lp-sitfacts', 'aria-live': 'polite' }, h('b', null, 'What happened: '), sc.publicFacts)),
+          h('dl', { className: 'lp-sitfacts', 'aria-live': 'polite' }, h('dt', null, 'Who'), h('dd', null, sc.brief.who), h('dt', null, 'What happened'), h('dd', null, sc.brief.what), h('dt', null, 'Your goal'), h('dd', null, sc.brief.goal))),
         h('section', { className: 'pg-card lp-stack' },
           h('div', { className: 'lp-row-between' },
             h('div', null, h('h2', { className: 'pg-h2 pg-h2i' }, Ico('gauge'), 'Difficulty'), h('p', { className: 'pg-p pg-muted lp-small', style: { margin: 0 } }, 'How hard ' + first(sc.persona) + ' is to talk to')),
