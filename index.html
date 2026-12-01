@@ -226,6 +226,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .lp-quote { display: block; white-space: normal; margin: 8px 0; padding: 6px 12px; border-left: 4px solid var(--ink); background: var(--surface-raised); border-radius: 0 var(--radius-md) var(--radius-md) 0; font-style: italic; }
 .lp-quote.is-emp { border-left-color: var(--teal); }
 .lp-quote-who { display: block; font-style: normal; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted, #666); margin-bottom: 2px; }
+.lp-insight { display: block; white-space: normal; margin: 8px 0; padding: 8px 12px; border: 2px solid var(--line-strong); border-radius: var(--radius-md); background: var(--surface-raised); font-size: 14px; line-height: 20px; }
+.lp-insight b { display: block; font-size: 12px; line-height: 16px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px; }
+.lp-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.lp-stat { border: 1.5px solid var(--line-strong); border-radius: var(--radius-md); padding: 4px 10px; background: var(--surface-raised); min-width: 0; }
+.lp-stat span { display: block; font-size: 11px; line-height: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); }
+.lp-stat b { display: block; font-size: 15px; line-height: 21px; }
+.lp-stat i { display: none; }
 .lp-reflectcta { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 14px; border: 2px dashed var(--line-strong); border-radius: var(--radius-md); }
 .lp-reflectcta p { margin: 0; font-size: 14px; line-height: 20px; }
 .lp-focus { font-size: 15px; }
@@ -421,21 +428,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 <body>
 <div id="root"></div>
 <script>
-/* Practice Gym · AI connector for the GitHub Pages version.
+/* Practice Gym · AI connector for the shared web version.
    On claude.ai the prototype asks Claude through the artifact runtime (window.claude.use('sample')).
-   Here the same interface is rebuilt on the Claude API, using a key the facilitator provides.
-   The key stays in this browser (localStorage) and is sent only to api.anthropic.com. */
+   Here the same interface is rebuilt on this site's own small backend (/api/claude).
+   The backend holds the API key, so nobody using the page ever sees it or has to enter it. */
 (function () {
-  var KEY = 'pg_api_key', MODEL = 'pg_model';
-  var DEFAULT_MODEL = 'claude-sonnet-5-5', QUICK_MODEL = 'claude-haiku-5-5';
-  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function put(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
-
-  // A testing link can carry the key: https://<you>.github.io/practice-gym/#key=sk-ant-...
-  try {
-    var m = location.hash.match(/key=([^&]+)/);
-    if (m) { put(KEY, decodeURIComponent(m[1]).trim()); history.replaceState(null, '', location.pathname + location.search); }
-  } catch (e) {}
+  var ENDPOINT = '/api/claude';
+  // Clean up keys saved by the older "bring your own key" version of this page.
+  try { localStorage.removeItem('pg_api_key'); localStorage.removeItem('pg_model'); } catch (e) {}
 
   function toMessages(input) {
     if (typeof input === 'string') return [{ role: 'user', content: input }];
@@ -453,25 +453,17 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
   function request(input, opts) {
     opts = opts || {};
-    var key = get(KEY);
-    if (!key) return Promise.reject(fail('not_granted'));
-    var model = opts.modelTier === 'quick' ? QUICK_MODEL : (get(MODEL) || DEFAULT_MODEL);
     var stream = typeof opts.onText === 'function';
     var sofar = '';
-    return fetch('https://api.anthropic.com/v1/messages', {
+    return fetch(ENDPOINT, {
       method: 'POST',
       signal: opts.signal,
-      headers: {
-        'content-type': 'application/json',
-        'x-api-key': key,
-        'anthropic-version': '2023-06-01',
-        'anthropic-dangerous-direct-browser-access': 'true'
-      },
-      body: JSON.stringify({ model: model, max_tokens: 4096, messages: toMessages(input), stream: stream })
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ tier: opts.modelTier === 'quick' ? 'quick' : 'default', messages: toMessages(input), stream: stream })
     }).then(function (res) {
       if (!res.ok) {
         return res.text().then(function (t) {
-          if (res.status === 401 || res.status === 403) throw fail('bad_key', t);
+          if (res.status === 401 || res.status === 403 || /missing_key/.test(t)) throw fail('bad_key', t);
           if (res.status === 429 || res.status === 529) throw fail('rate_limited', t);
           if (res.status === 404 || /model/i.test(t)) throw fail('bad_model', t);
           throw fail('api_error', t);
@@ -518,33 +510,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     return request(input, o).then(parseJson);
   };
 
-  window.claude = { use: function (name) { return Promise.resolve(name === 'sample' && get(KEY) ? sample : null); } };
-
-  // ---------- small "AI settings" panel (for the facilitator) ----------
-  function panel() {
-    var on = !!get(KEY);
-    var wrap = document.createElement('div');
-    wrap.className = 'pgc';
-    wrap.innerHTML =
-      '<button type="button" class="pgc-toggle" aria-expanded="false"><span class="pgc-dot ' + (on ? 'on' : '') + '"></span>' + (on ? 'AI connected' : 'AI not connected') + '</button>' +
-      '<div class="pgc-box" hidden>' +
-      '<p class="pgc-title">AI settings (for the facilitator)</p>' +
-      '<label class="pgc-lbl">Claude API key<input class="pgc-in" id="pgc-key" type="password" autocomplete="off" placeholder="sk-ant-..."></label>' +
-      '<label class="pgc-lbl">Model<input class="pgc-in" id="pgc-model" type="text" placeholder="' + DEFAULT_MODEL + '"></label>' +
-      '<p class="pgc-note">The key is saved only in this browser and sent only to api.anthropic.com.</p>' +
-      '<div class="pgc-row"><button type="button" class="pgc-btn" id="pgc-save">Save and reload</button><button type="button" class="pgc-btn ghost" id="pgc-clear">Disconnect</button></div>' +
-      '</div>';
-    document.body.appendChild(wrap);
-    var tog = wrap.querySelector('.pgc-toggle'), box = wrap.querySelector('.pgc-box');
-    wrap.querySelector('#pgc-model').value = get(MODEL) || '';
-    tog.addEventListener('click', function () { box.hidden = !box.hidden; tog.setAttribute('aria-expanded', String(!box.hidden)); });
-    wrap.querySelector('#pgc-save').addEventListener('click', function () {
-      var k = wrap.querySelector('#pgc-key').value.trim(), md = wrap.querySelector('#pgc-model').value.trim();
-      if (k) put(KEY, k); put(MODEL, md); location.reload();
-    });
-    wrap.querySelector('#pgc-clear').addEventListener('click', function () { put(KEY, null); location.reload(); });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', panel); else panel();
+  window.claude = { use: function (name) { return Promise.resolve(name === 'sample' ? sample : null); } };
 })();
 
 </script>
@@ -901,11 +867,37 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       'FEW-SHOT EXAMPLE (LOW), from a different scenario:\nPerformance data: Behavior focus 1 ("You\'re always negative in meetings", turn 1), others 2-3.\nDecision: lowest = Behavior focus 1 -> LOW, because the opening labeled the person instead of describing one meeting.\nGuidance: template {"situation": "In Monday\'s renewal meeting,", "behavior": "you said \'we tried that already\' before Jun finished her idea,", "impact": "and afterwards she asked me if she should stop sharing ideas.", "question": "How did that meeting look from your side?"}, worked_example "Marcus, I want to talk about Monday\'s renewal meeting. When Jun was sharing her check-in idea, you said \'we tried that already\' before she finished. Afterwards she asked me whether she should stop sharing ideas. How did that meeting look from your side?", reply_options [strong: the worked example\'s first two sentences; avoid: "It\'s no big deal, just maybe be a bit nicer in meetings?"; overreact: "You need to stop being so negative or this will go on your review."]\nNext step: {"action": "guided_retry", "retry_from_turn": 1, "difficulty": 1}\n\n' +
       '<learner_context>' + portfolioJSON(p) + '</learner_context>\n<scenario>' + JSON.stringify({ title: sc.title, employee: sc.persona, difficulty: lvl, facts: sc.publicFacts }) + '</scenario>\n<transcript>\n' + transcriptText(p, sc, turns) + '\n</transcript>\n<performance_data>' + JSON.stringify(feedback) + '</performance_data>';
   }
+  // Facts the tool already has about this attempt, computed in the page so the numbers are exact.
+  function sessionInsights(p, sc, lvl, turns, attempts) {
+    var done = turns.filter(function (t) { return t.reply; });
+    var who = first(sc.persona);
+    var open = [START_OPEN[lvl]].concat(done.map(function (t) { return t.openness; }));
+    var moves = done.map(function (t, i) { return { turn: i + 1, from: open[i], to: open[i + 1], change: open[i + 1] - open[i], trigger: t.trigger || null, nonverbal: t.nonverbal || '' }; });
+    var rise = moves.filter(function (m) { return m.change > 0; }).sort(function (a, b) { return b.change - a.change; })[0] || null;
+    var drop = moves.filter(function (m) { return m.change < 0; }).sort(function (a, b) { return a.change - b.change; })[0] || null;
+    var words = function (x) { return String(x || '').split(/\s+/).filter(Boolean).length; };
+    var mw = done.reduce(function (n, t) { return n + words(t.manager); }, 0), ew = done.reduce(function (n, t) { return n + words(t.reply); }, 0);
+    var qs = done.map(function (t, i) { return { turn: i + 1, line: t.manager }; }).filter(function (x) { return /\?/.test(x.line); });
+    var openQs = qs.filter(function (x) { return /(^|[.!?]\s+|,\s*)(what|how|why|tell me|walk me|help me understand|can you tell)/i.test(x.line); });
+    var ri = -1; done.forEach(function (t, i) { if (ri < 0 && t.revealed) ri = i; });
+    var reveal = null;
+    if (ri >= 0) {
+      var next = done[ri + 1];
+      reveal = { turn: ri + 1, said: done[ri].reply, nonverbal: done[ri].nonverbal || '', your_next_turn: next ? ri + 2 : null, your_next_line: next ? next.manager : null,
+        acknowledged: next ? /(sounds like|thank|I hear|understand|that makes sense|worried|must have|appreciate|feel)/i.test(next.manager) : null };
+    }
+    var focus = attempts.length ? [attempts[0].prevFocus].concat(attempts.map(function (a) { return a.focusScore; })).filter(function (x) { return x != null; }) : [];
+    return { employee: who, turns: done.length, openness_by_turn: open, biggest_rise: rise, biggest_drop: drop,
+      questions_asked: qs.length, open_questions: openQs.length, question_turns: qs.map(function (x) { return x.turn; }),
+      talk_share_you_pct: mw + ew ? Math.round(100 * mw / (mw + ew)) : null, reveal: reveal,
+      focus_dimension: p.focus, focus_scores_over_time: focus };
+  }
   function coachChatRules(p, sc, lvl, turns, attempt, history) {
     return 'You are the coach in Practice Gym, talking with ' + p.name + ', a first-time manager, right after their practice conversation. They will ask follow-up questions about your feedback.\n\n' +
       '<learner_portfolio>' + portfolioJSON(p) + '</learner_portfolio>\n<scenario>' + JSON.stringify({ title: sc.title, employee: sc.persona, difficulty: LEVELS[lvl], facts: sc.publicFacts, goals: GOALS }) + '</scenario>\n<rubric>\n' + RUBRIC + '\n</rubric>\n' +
       '<transcript>\n' + transcriptText(p, sc, turns) + '\n</transcript>\n<persona_openness>' + opennessTrace(lvl, turns) + '</persona_openness>\n<your_feedback>' + JSON.stringify(attempt) + '</your_feedback>\n' +
       (history ? '<earlier_attempts>' + history + '</earlier_attempts>\n' : '') +
+      (attempt.session_insights ? '<session_insights>' + JSON.stringify(attempt.session_insights) + '</session_insights>\n' : '') +
       '\nYOUR JOB IN THIS CHAT: you lead a short reflection, then answer questions. Scaffold: help them find the answer themselves, one step at a time, and give more help only when they need it.\n' +
       '\nThe reflection, one step per message:\n' +
       '1. Notice: quote one line they said and the line ' + first(sc.persona) + ' said back. Ask what they notice about how ' + first(sc.persona) + ' responded.\n' +
@@ -916,6 +908,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       '- Fade support only when they are stuck: if they say they do not know or miss the point, give a hint; if still stuck, give a sentence starter with a blank (___); only after that, give a full model line.\n' +
       '- After step 3, give a one-sentence takeaway in their words and point to "Retry from turn N" (or to levelling up if your_feedback.next_step_guidance recommends it). Then stop leading and answer whatever they ask.\n' +
       '- If they ask their own question at any point, answer it, then offer to continue the reflection.\n' +
+      '\nINSIGHTS (what the tool measured; this is what makes the reflection more than a recap):\n' +
+      '- In each reflection step, bring ONE insight from session_insights as evidence, on its own line starting with "Insight: ". Use the exact numbers given; never invent a number.\n' +
+      '- Good pairings: Notice -> how ' + first(sc.persona) + '\'s openness moved (openness_by_turn, biggest_rise/biggest_drop with its trigger, nonverbal cues). Interpret -> what happened right after the reveal (reveal.acknowledged, your_next_line) or questions_asked vs open_questions, or talk_share_you_pct (above 60 means the manager did most of the talking). Plan -> the pattern across attempts (focus_scores_over_time), or the one habit to keep.\n' +
+      '- Explain what the insight means in one plain sentence (for example, "Openness rose at the turn you asked an open question, and stopped rising when you moved to the solution"). Then ask the question.\n' +
+      '- In the wrap-up, name one pattern in one sentence: something they do well and one thing to watch, linked to the numbers.\n' +
       '\nQUOTES (the manager and an audience must see that your coaching comes from the transcript):\n' +
       '- Put each quote on its own line, in exactly this form:\n> Turn 2 · You: "exact words"\n> Turn 2 · ' + first(sc.persona) + ': "exact words"\n' +
       '- Copy the words exactly from the transcript; shorten with ... if long. Never invent or paraphrase inside quotes. At most 2 quotes per message.\n' +
@@ -934,8 +931,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   var LOG = [];
   function errCopy(e) {
     var c = e && e.code;
-    if (c === 'not_granted' || c === 'sampling_disabled' || c === 'not_declared' || c === 'capability_disabled') return 'The AI isn\'t connected. Open the testing link your facilitator sent you.';
-    if (c === 'bad_key') return 'The AI key was not accepted. Ask your facilitator for a new testing link.';
+    if (c === 'not_granted' || c === 'sampling_disabled' || c === 'not_declared' || c === 'capability_disabled') return 'The AI isn\'t connected. Reload the page and try again. If it keeps happening, tell your facilitator.';
+    if (c === 'bad_key') return 'The AI isn\'t set up on this site yet. Tell your facilitator.';
     if (c === 'bad_model') return 'The AI model name is not available. Ask your facilitator to check the AI settings.';
     if (c === 'network') return 'Could not reach the AI. Check your internet connection, then try again.';
     if (c === 'rate_limited') return 'Too many requests right now. Wait a minute, then try again.';
@@ -969,6 +966,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     var out = [], buf = [];
     function flush() { if (buf.length) { out.push(buf.join('\n')); buf = []; } }
     String(text).split('\n').forEach(function (line, i) {
+      var ins = line.match(/^\s*Insight:\s*(.*)$/i);
+      if (ins) { flush(); out.push(h('span', { key: 'i' + i, className: 'lp-insight' }, h('b', null, 'Insight'), ins[1])); return; }
       var m = line.match(/^\s*>\s*(.*)$/);
       if (!m) { buf.push(line); return; }
       flush();
@@ -1181,7 +1180,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       var question = (text || q).trim(); if (!question || chatBusy || !cur) return;
       var hist = chat.concat([hidden ? { role: 'user', content: question, hidden: true } : { role: 'user', content: question }]);
       setChat(hist); if (!hidden) setQ(''); setChatBusy(true); setStream('');
-      var feedback = Object.assign(feedbackOf(cur), { focus_dimension_delta: cur.delta, next_step_guidance: scaf.status === 'ready' ? scaf.data : null });
+      var feedback = Object.assign(feedbackOf(cur), { focus_dimension_delta: cur.delta, next_step_guidance: scaf.status === 'ready' ? scaf.data : null, session_insights: sessionInsights(prof, sc, lvl, cur.turns, attempts) });
       var recent = hist.slice(-12).map(function (m) { return { role: m.role, content: m.content }; }); if (hist.length > 12 && hist[0].hidden) recent.unshift({ role: 'user', content: hist[0].content }); while (recent.length && recent[0].role !== 'user') recent.shift();
       var input = [{ role: 'user', content: coachChatRules(prof, sc, lvl, cur.turns, feedback, historyText()) + '\n\nThe chat follows.' }].concat(recent);
       var ctl = new AbortController(); chatCtl.current = ctl;
@@ -1205,7 +1204,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
     // ---------- views ----------
     var allowed = ['setup', 'learn', 'practice'].concat(attempts.length ? ['coach'] : []);
-    var aiBanner = aiState === 'none' ? h('div', { className: 'lp-err', role: 'alert' }, 'The AI isn\'t connected yet, so the buttons that ask the AI won\'t work. Open the testing link your facilitator sent you, or ask them to connect it under “AI not connected” at the bottom right.') : null;
+    var aiBanner = aiState === 'none' ? h('div', { className: 'lp-err', role: 'alert' }, 'The AI isn\'t reachable right now, so the buttons that ask the AI won\'t work. Reload the page, and tell your facilitator if it keeps happening.') : null;
 
     var view;
     if (step === 'setup') {
@@ -1343,6 +1342,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
               h('tbody', null, attempts.map(function (a) { return h('tr', { key: a.n }, h('td', null, a.n), h('td', null, a.scenario + ' · ' + a.level), h('td', null, a.total + '/32'), h('td', null, (a.focusScore != null ? a.focusScore : '–') + '/4')); })))) : null),
         askOpen ? h('section', { id: 'lp-askdrawer', className: 'pg-card lp-stack lp-askcoach lp-drawer lp-min0', role: 'dialog', 'aria-label': 'Ask the coach' },
           h('div', null, h('div', { className: 'lp-row-between' }, h('h2', { className: 'pg-h2 pg-h2i' }, Ico('chat'), 'Ask the coach'), h(G.Button, { variant: 'ghost', onClick: function () { setAskOpen(false); } }, 'Close')), h('p', { className: 'pg-p pg-muted lp-small' }, 'The coach has your transcript. It walks you through what happened, one question at a time. Answer in your own words, or ask anything.')),
+          cur ? (function () { var si = sessionInsights(prof, sc, lvl, cur.turns, attempts), tiles = [];
+            tiles.push(h('div', { key: 'o', className: 'lp-stat' }, h('span', null, si.employee + '\'s openness'), h('b', null, si.openness_by_turn.join(' → ')), h('i', null, 'start, then each turn (1 to 5)')));
+            tiles.push(h('div', { key: 'q', className: 'lp-stat' }, h('span', null, 'Questions you asked'), h('b', null, si.questions_asked + ' in ' + si.turns + ' turns'), h('i', null, si.open_questions + ' open' + (si.question_turns.length ? ' · turn ' + si.question_turns.join(', ') : ''))));
+            if (si.talk_share_you_pct != null) tiles.push(h('div', { key: 't', className: 'lp-stat' }, h('span', null, 'Who talked'), h('b', null, 'You ' + si.talk_share_you_pct + '% · ' + si.employee + ' ' + (100 - si.talk_share_you_pct) + '%'), h('i', null, 'share of words')));
+            if (si.focus_scores_over_time.length > 1) tiles.push(h('div', { key: 'f', className: 'lp-stat' }, h('span', null, si.focus_dimension), h('b', null, si.focus_scores_over_time.join(' → ') + ' / 4'), h('i', null, 'your focus, over time')));
+            return h('div', { className: 'lp-stats', 'aria-label': 'What the tool measured' }, tiles); })() : null,
           h('div', { className: 'pg-chat lp-coachlog', 'aria-live': 'polite', ref: coachLogRef },
             chat.map(function (m, i) { return m.hidden ? null : m.role === 'user' ? h(G.ChatBubble, { key: i, from: 'manager' }, m.content) : h('div', { key: i, className: 'lp-coachmsg' + (m.error ? ' is-err' : '') }, h('span', { className: 'pg-msg-who' }, 'Coach'), coachText(m.content, first(sc.persona))); }),
             chatBusy ? (streamText ? h('div', { className: 'lp-coachmsg' }, h('span', { className: 'pg-msg-who' }, 'Coach'), coachText(streamText, first(sc.persona))) : h(Thinking, null, chat.some(function (m) { return !m.hidden; }) ? 'Coach is thinking' : 'Coach is reading your transcript')) : null,
